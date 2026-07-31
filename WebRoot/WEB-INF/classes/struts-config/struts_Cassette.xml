@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+
+	<!--
+		*********************** 药盒 *******************************
+	-->
+	<package name="cassette" extends="struts-default" namespace="/cassette">
+		
+		<!-- czt 1.订单处理 2.药盒装配-->
+		<!-- 获取订单详情 -->
+		<action name="getCasOrderInfoListAction" class="cassetteAction" method="getCasOrderInfoList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 生成需要药样的药盒订单 -->
+		<action name="createOrderAction" class="cassetteAction" method="createOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存药盒订单 -->
+		<action name="saveCassetteOrderInfoAction" class="cassetteAction" method="saveCassetteOrderInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒订单 -->
+		<action name="delcassetteOrderInfoAction" class="cassetteAction" method="delCassetteOrderInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取订单明细 -->
+		<action name="getCassetteOrderDetailListAction" class="cassetteAction" method="getCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入订单 -->
+		<action name="saveExcelAction" class="cassetteAction" method="saveExcel">
+			<result name="success">/result.jsp</result>
+		<!-- 匹配药品 -->
+		</action>
+		<action name="updateCassetteOrderDetailsAction" class="cassetteAction" method="updateCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药品 -->
+		<action name="addCassetteOrderDetailAction" class="cassetteAction" method="addCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药品从订单详情 -->
+		<action name="delCassetteOrderDetailAction" class="cassetteAction" method="delCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 更新药盒订单 -->
+		<action name="updateCassetteOrderInfoAction" class="cassetteAction" method="updateCassetteOrderInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 更新订单详情 -->
+		<action name="updateCassetteOrderDetailAction" class="cassetteAction" method="updateCassetteOrderDetailList">
+			<result name="success">/result.jsp</result>
+		</action>	
+		<!-- 确认订单 -->	
+		<action name="confirmAction" class="cassetteAction" method="confirmCassetteOrderInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取药盒装配详情 -->
+		<action name="getCassetteAssembleInfoAction" class="cassetteAction" method="getCassetteAssembleInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取装配单明细-->
+		<action name="getCassetteAssembleDetailAction" class="cassetteAction" method="getCassetteAssembleDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 生成装配单详情/明细 -->
+		<action name="saveCassetteAssembleAction" class="cassetteAction" method="saveCassetteAssembleInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存装配单 -->
+		<action name="saveCasAsmAction" class="cassetteAction" method="saveCasAsmAction">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除装配单 -->
+		<action name="delCasAsmInfo" class="cassetteAction" method="delCasAsmInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 生成casid -->
+		<action name="saveCasIdAction" class="cassetteAction" method="saveCasId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 确认装配单 -->
+		<action name="confirmAssembleAction" class="cassetteAction" method="confirmAssemble">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入装配单 -->
+		<action name="saveAsmExcelAction" class="cassetteAction" method="saveAsmExcel">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 订单取消审核 -->
+		<action name="cancleAction" class="cassetteAction" method="cancleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 取消匹配的药品 -->
+		<action name="cancleDetailAction" class="cassetteAction" method="cancleDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="ckeckOrderDetailAction" class="cassetteAction" method="getCheckOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveAsmDetailAction" class="cassetteAction" method="saveAsmDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改装配明细 -->
+		<action name="updateAsmDetailAction" class="cassetteAction" method="updateAsmDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改装配明细 -->
+		<action name="disConfirmAction" class="cassetteAction" method="disConfirm">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 检查成品库存 -->
+		<action name="checkCassetteOrderDetailsAction" class="cassetteAction" method="checkCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 取消检查成品库存 -->
+		<action name="cancleCassetteOrderDetailsAction" class="cassetteAction" method="cancleCassetteOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 装配单导出Excel -->
+		<action name="exportExcelAssembleAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelAssemble</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<!-- 成品订单单导出Excel -->
+		<action name="exportCasExcelOrderAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportCasExcelOrder</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<!-- 订单单导出Excel -->
+		<action name="exportExcelOrderAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelOrder</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<!--czt END-->
+		
+		<!--Arron 1.零件出库 2.零件入库-->
+		<!-- 获取订单详情 -->
+		<!-- 获取零件入库列表 byID-->
+		<action name="getyhpartvoucherinAction" class="cassetteAction" method="getYhPartVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存零件入库列表 byID-->
+		<action name="saveyhpartvoucherinAction" class="cassetteAction" method="saveYhPartVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 修改零件入库列表 byID-->
+		<action name="updateyhpartvoucherinAction" class="cassetteAction" method="updateYhPartVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除零件入库列表 byID-->
+		<action name="delyhpartvoucherinAction" class="cassetteAction" method="delYhPartVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 确认零件入库单 byID-->
+		<action name="affirmyhpartvoucherinidAction" class="cassetteAction" method="affirmYhPartVoucherInId">
+			<result name="success">/result.jsp</result>
+		</action>	
+		<!-- 查询零件入库列表ID-->
+		<action name="queryyhpartvoucherinidAction" class="cassetteAction" method="queryYhPartVoucherInId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询零件出库列表ID-->
+		<action name="queryyhpartvoucheroutidAction" class="cassetteAction" method="queryYhPartVoucherOutId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询零件入库详情 byID-->
+		<action name="queryyhpartvoucherdetailinAction" class="cassetteAction" method="queryYhPartVoucherDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加零件入库详情 byID-->
+		<action name="saveyhpartvoucherdetailinAction" class="cassetteAction" method="saveYhPartVoucherDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改零件入库详情 byID-->
+		<action name="updateyhpartvoucherdetailinAction" class="cassetteAction" method="updateYhPartVoucherDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除零件入库详情 byID-->
+		<action name="delyhpartvoucherdetailinAction" class="cassetteAction" method="delYhPartVoucherDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 确认零件出库单 byID-->
+		<action name="affirmyhpartvoucheroutidAction" class="cassetteAction" method="affirmYhPartVoucherOutId">
+			<result name="success">/result.jsp</result>
+		</action>	
+		
+		<!-- 获取零件出库列表 byID-->
+		<action name="getyhpartvoucheroutAction" class="cassetteAction" method="getYhPartVoucherOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存零件出库列表 byID-->
+		<action name="saveyhpartvoucheroutAction" class="cassetteAction" method="saveYhPartVoucherOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询零件可出库数量 byID-->
+		<action name="getyhpartacctdetailacctqtyAction" class="cassetteAction" method="getYhPartAcctDetailAcctQty">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 零件查重byID-->
+		<action name="getYhSaveRepeatAction" class="cassetteAction" method="getYhSaveRepeat">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 零件库存查询-->
+		<action name="getYhPartInventoryQueryAction" class="cassetteAction" method="getYhPartInventoryQuery">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 零件库存明细查询-->
+		<action name="getYhPartInventoryQueryDetailAction" class="cassetteAction" method="getYhPartInventoryQueryDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 零件库存明细查询-->
+		<action name="getYhPartInventoryQueryDetailAction" class="cassetteAction" method="getYhPartInventoryQueryDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入零件入库详情-->
+		<action name="savePartExcelAction" class="cassetteAction" method="savePartExcel">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询采购订单ByID-->
+		<action name="queryYhPartPurchaseInfoByIDAction" class="cassetteAction" method="queryYhPartPurchaseInfoByID">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导出库存EXCEL -->
+		<action name="getKcExportExcelAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">KcExportExcel</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 查询零件规格（级联）ByID-->
+		<action name="queryYhPartGGTypeAction" class="cassetteAction" method="queryYhPartGGType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导出库存明细EXCEL -->
+		<action name="getKcExportDetailExcelAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="KuCunDetail.csv"</param>
+				<param name="inputName">KcExportDetailExcel</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 查询零件出入库明细ByID-->
+		<action name="queryYhPartInventoryQueryVoucherDetailAction" class="cassetteAction" method="queryYhPartVoucherDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--Arron END-->
+		
+		<!--Bridge 1.药盒入库 2.药盒出库-->
+		<action name="getCasVoucherInListAction" class="cassetteAction" method="getCasVoucherInList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取详细订单详情 -->
+		<action name="getCasVoucherIDetailnAction" class="cassetteAction" method="getCasVoucherIDetailn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取出库订单详情 -->
+		<action name="getCasVoucherDetailOutAction" class="cassetteAction" method="getCasVoucherDetailOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取所有详细订单详情 -->
+		<action name="getCasVoucherDetailAllAction" class="cassetteAction" method="getCasVoucherDetailAll">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存药盒入库列表 byID-->
+		<action name="saveYhCasVoucherInAction" class="cassetteAction" method="saveYhCasVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药盒入库列表 byID-->
+		<action name="updateYhCasVoucherInAction" class="cassetteAction" method="updateYhCasVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒入库列表 byID-->
+		<action name="delYhCasVoucherInAction" class="cassetteAction" method="delYhCasVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药盒入库 byID-->
+		<action name="addYhCasVoucherInAction" class="cassetteAction" method="addYhCasVoucherIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 入库单删除药盒 byID-->
+		<action name="delYhCasDetailInAction" class="cassetteAction" method="delYhCasDetailIn">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取药盒出库单详细项列表 -->
+		<action name="getYhCassetteVoucherDetailListByVoucherIdAction" class="cassetteAction" method="getYhCassetteVoucherDetailListByVoucherId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行确认入库单存储过程 -->
+		<action name="execProcCasConfirmAction" class="cassetteAction" method="execProcCasConfirm">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行其它入库信息查询 -->
+		<action name="getCasVoucherOrderNoAction" class="cassetteAction" method="getCasVoucherOrderNo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行出库信息查询 -->
+		<action name="getCasVoucherOutListAction" class="cassetteAction" method="getCasVoucherOutList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行确认出库单存储过程 -->
+		<action name="execProcCasOutConfirmAction" class="cassetteAction" method="execProcCasOutConfirm">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获得可出库订单列表 -->
+		<action name="getYhCassetteShipOrderListAction" class="cassetteAction" method="getYhCassetteShipOrderList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获得已审批采购单列表 -->
+		<action name="getCasPurchaseInfoApprovedAction" class="cassetteAction" method="getCasPurchaseInfoApproved">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入药盒 -->
+		<action name="saveCassetteVoucherDetailFromExcelAction" class="cassetteAction" method="saveCassetteVoucherDetailFromExcel">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入药盒 -->
+		<action name="saveCassetteVoucherDetailCleanFromExcelAction" class="cassetteAction" method="saveCassetteVoucherDetailCleanFromExcel">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存药盒入库列表 byID-->
+		<action name="saveYhCasVoucherOutAction" class="cassetteAction" method="saveYhCasVoucherOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getYhCassetteVoucherDetailOutFreeListAction" class="cassetteAction" method="getYhCassetteVoucherDetailOutFreeList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="addYhCasVoucherDetailOtherOutAction" class="cassetteAction" method="addYhCasVoucherDetailOtherOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateYhCasVoucherOutAction" class="cassetteAction" method="updateYhCasVoucherOut">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行取消出库单存储过程 -->
+		<action name="execProcCasOutConfirmCancelAction" class="cassetteAction" method="execProcCasOutConfirmCancel">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行确认入库单存储过程 -->
+		<action name="execCasOrderDetailCopyAction" class="cassetteAction" method="execCasOrderDetailCopy">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 药盒发货细导出Excel -->
+		<action name="exportExcelCasShipDetailAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelCasShipDetail</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!--订单-->
+		<action name="exportExcelCasOrderInfoAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelCasOrderInfo</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 零件出入汇总 -->
+		<action name="getCasPartInOutCollectListAction" class="cassetteAction" method="getCasPartInOutCollectList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--药盒装配汇总 -->
+		<action name="getCasAsmCollectListAction" class="cassetteAction" method="getCasAsmCollectList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--订单-->
+		<action name="exportExcelPartInOutCollectAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelPartInOutCollect</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+	    <!--药盒装配汇总 -->
+		<action name="getCasAsmCollectDetailAction" class="cassetteAction" method="getCasAsmCollectDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--装配汇总导出-->
+		<action name="exportExcelCasAsmCollectDetailAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelCasAsmCollectDetail</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+	    <!--查找order_no -->
+		<action name="getCasVoucherOutOrderNoAction" class="cassetteAction" method="getCasVoucherOutOrderNo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--Bridge END-->
+		
+		<!--Pumbaa 药盒发货-->
+		<!-- 获得药盒发货单列表 -->
+		<action name="getYhCassetteShipInfoPageAction" class="cassetteAction" method="getYhCassetteShipInfoPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 增加药盒发货单 -->
+		<action name="saveYhCassetteShipInfoAction" class="cassetteAction" method="saveYhCassetteShipInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药盒发货单 -->
+		<action name="updateYhCassetteShipInfoAction" class="cassetteAction" method="updateYhCassetteShipInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒发货单 -->
+		<action name="delYhCassetteShipInfoAction" class="cassetteAction" method="delYhCassetteShipInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取药盒发货单详细 -->
+		<action name="getYhCassetteShipDetailListAction" class="cassetteAction" method="getYhCassetteShipDetailList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 增加药盒发货单详细项 -->
+		<action name="saveYhCassetteShipDetailAction" class="cassetteAction" method="saveYhCassetteShipDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药盒发货单详细项的发货状态 -->
+		<action name="updateYhCassetteShipDetailAction" class="cassetteAction" method="updateYhCassetteShipDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒发货单详细项 -->
+		<action name="delYhCassetteShipDetailAction" class="cassetteAction" method="delYhCassetteShipDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取将要发货订单信息列表 -->
+		<action name="getOrderSummaryToShipListAction" class="cassetteAction" method="getOrderSummaryToShipList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 根据医院获取出库单ID列表 -->
+		<action name="getVoucherIdListByAgencyIdAction" class="cassetteAction" method="getVoucherIdListByAgencyId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取最新的发货单ID（日期型） -->
+		<action name="getNewestShipInfoIDAction" class="cassetteAction" method="getNewestShipInfoID">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 执行确认发货单存储过程 -->
+		<action name="execProcShipConfirmAction" class="cassetteAction" method="execProcShipConfirm">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 医院发货汇总明细列表 -->
+		<action name="getYhCassetteHospShipLogPageAction" class="cassetteAction" method="getYhCassetteHospShipLogPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 付费药盒开票回款 -->
+		<action name="getFeeCasAction" class="cassetteAction" method="getFeeCas">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 医院发货汇总明细导出Excel -->
+		<action name="exportExcelHospShipLogAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelHospShipLog</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!--Pumbaa END-->
+		
+		<!--贾琼磊 医院药盒详情查询-->
+		<!-- 获取订单详情 -->
+		<action name="getHospMachineDetailsAction" class="cassetteAction" method="getHospMachineDetailsAction">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 医院已有药盒 -->
+		<action name="getHospCassetteDetailsAction" class="cassetteAction" method="getHospCassetteDetailsAction">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 药盒发放记录 -->
+		<action name="getSendCasListAction" class="cassetteAction" method="getSendCasListAction">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 订单详情 -->
+		<action name="getOrderDetailAction" class="cassetteAction" method="getOrderDetailAction">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 药盒库存查询 -->
+		<action name="getYhCasInventoryQueryAction" class="cassetteAction" method="getYhCasInventoryQuery">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 药盒库存明细查询-->
+		<action name="getYhCasInventoryQueryDetailAction" class="cassetteAction" method="getYhCasInventoryQueryDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 药盒库存明细查询-->
+		<action name="getYhCasInventoryQueryDetailExcelAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="YaoHeKuCunMingXi.csv"</param>
+				<param name="inputName">YhCasInventoryQueryDetailExcel</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 药盒库存明细导出Excel -->
+		<action name="exportExcelCasInventoryAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelCasInventory</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!--贾琼磊 END-->		
+		<!-- 开票通知 -->
+		<action name="saveCasInvoiceNoticeAction" class="cassetteAction" method="saveCasInvoiceNotice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 开票撤销 -->
+		<action name="cancleCasInvoiceNoticeAction" class="cassetteAction" method="cancleCasInvoiceNotice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 回款确认-->
+		<action name="confirmAcctAction" class="cassetteAction" method="confirmAcct">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 回款撤销-->
+		<action name="cancleAcctAction" class="cassetteAction" method="cancleAcct">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 付费药盒明细导出Excel -->
+		<action name="exportExcelFeeYHAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelFeeYH</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 发货明细导出Excel -->
+		<action name="exportExcelShipDetailAction" class="cassetteAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelShipDetail</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 判断医院药盒是否超额 -->
+		<action name="getHospCasAmountOutNumberAction" class="cassetteAction" method="getHospCasAmountOutNumber">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package>
+</struts>    

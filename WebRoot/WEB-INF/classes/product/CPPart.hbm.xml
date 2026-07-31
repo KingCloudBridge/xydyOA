@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="product">
+    <class name="CPPart" table="zd_cp_part" dynamic-update="true">
+
+        <id name="part_id" type="java.lang.Integer">
+            <column name="part_id" />
+            <generator class="native" />
+        </id>
+
+        <property name="part_code" type="java.lang.String">
+            <column name="part_code" length="50" not-null="false" />
+        </property>
+
+        <property name="part_name" type="java.lang.String">
+            <column name="part_name" length="100" not-null="true" />
+        </property>
+
+        <property name="part_type" type="java.lang.String">
+            <column name="part_type" length="50" not-null="false" />
+        </property>
+
+        <property name="part_spec" type="java.lang.String">
+            <column name="part_spec" length="200" not-null="false" />
+        </property>
+
+        <property name="unit" type="java.lang.String">
+            <column name="unit" length="20" not-null="false" />
+        </property>
+
+        <property name="source_type" type="java.lang.String">
+            <column name="source_type" length="50" not-null="false" />
+        </property>
+
+        <property name="stock_type" type="java.lang.Integer">
+            <column name="stock_type" not-null="false" />
+        </property>
+
+        <property name="status" type="java.lang.Integer">
+            <column name="status" not-null="false" />
+        </property>
+
+        <property name="create_time" type="java.util.Date">
+            <column name="create_time" length="19" not-null="false" />
+        </property>
+        <property name="update_time" type="java.util.Date">
+            <column name="update_time" length="19" not-null="false" />
+        </property>
+
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="500" not-null="false" />
+        </property>
+
+    </class>
+</hibernate-mapping>

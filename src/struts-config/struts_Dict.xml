@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+
+	<!--
+		*********************** 字 典 维 护 *******************************
+		Author:fangshaolei datetime:2013-8-22
+	-->
+	<package name="struts2" extends="struts-default" namespace="/zd">
+
+		<!--设备耗材-->
+		<action name="getSupplierInfo" class="zdAction" method="getSupplierInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveSupplier" class="zdAction" method="saveSupplier">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateSupplier" class="zdAction" method="updateSupplier">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delSupplier" class="zdAction" method="delSupplier">
+			<result name="success">/result.jsp</result>
+		</action>
+
+		<!--获取产品信息-->
+		<action name="getProjectAction" class="zdAction" method="getProjectList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存产品信息-->
+		<action name="saveProjectAction" class="zdAction" method="saveProject">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改产品信息-->
+		<action name="updateProjectAction" class="zdAction" method="updateProject">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除产品信息-->
+		<action name="delProjectAction" class="zdAction" method="delProject">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取缓存字典列表 -->
+		<action name="listDictBean" class="zdAction" method="listDictBean">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 缓存字典 -->
+		<action name="cacheDictBean" class="zdAction" method="cacheDictBean">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取员工-->
+		<action name="getEmployeeAction" class="zdAction" method="getEmployeeList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存员工-->
+		<action name="saveEmployeeAction" class="zdAction" method="saveEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改员工-->
+		<action name="updateEmployeeAction" class="zdAction" method="updateEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除员工-->
+		<action name="delEmployeeAction" class="zdAction" method="delEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取部门信息-->
+		<action name="getDeptAction" class="zdAction" method="getDeptList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存部门信息-->
+		<action name="saveDeptAction" class="zdAction" method="saveDept">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改部门信息-->
+		<action name="updateDeptAction" class="zdAction" method="updateDept">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除部门信息-->
+		<action name="delDeptAction" class="zdAction" method="delDept">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取项目信息-->
+		<action name="getCProjectAction" class="zdAction" method="getCProjectList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存项目信息-->
+		<action name="saveCProjectAction" class="zdAction" method="saveCProjectInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改项目信息-->
+		<action name="updateCProjectAction" class="zdAction" method="updateCProjectInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除项目信息-->
+		<action name="delCProjectAction" class="zdAction" method="delCProjectInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取项目团队信息-->
+		<action name="getCProjectTeamMemberAction" class="zdAction"
+			method="getCProjectTeamMemberList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取项目团队信息-->
+		<action name="getMemberDetailListAction" class="zdAction"
+			method="getMemberDetailList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存项目团队信息-->
+		<action name="saveCProjectTeamMemberAction" class="zdAction"
+			method="saveCProjectTeamMember">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改项目团队信息-->
+		<action name="updateCProjectTeamMemberAction" class="zdAction"
+			method="updateCProjectTeamMember">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除团队信息-->
+		<action name="delTeamAction" class="zdAction" method="delCProjectTeamMember">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除项目团队信息-->
+		<action name="delProjectTeamMemberAction" class="zdAction"
+			method="delCProjectTeamMember">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 联系人、合同、代理协议  Pumbaa -->
+		<!--获取 联系人信息-->
+		<action name="getContactsAction" class="zdAction" method="getContactsList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存 联系人信息-->
+		<action name="saveContactsAction" class="zdAction" method="saveContacts">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改 联系人信息-->
+		<action name="updateContactsAction" class="zdAction" method="updateContacts">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除 联系人信息-->
+		<action name="delContactsAction" class="zdAction" method="delContacts">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!--获取 合同信息-->
+		<action name="getContractAction" class="zdAction" method="getContractList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存 合同信息-->
+		<action name="saveContractAction" class="zdAction" method="saveContract">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改 合同信息-->
+		<action name="updateContractAction" class="zdAction" method="updateContract">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除合同信息-->
+		<action name="delContractAction" class="zdAction" method="delContract">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!--获取合同附件信息-->
+		<action name="getContractAttachmentAction" class="zdAction" method="getContractAttachmentList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存合同附件信息-->
+		<action name="saveContractAttachmentAction" class="zdAction" method="saveContractAttachment">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除合同附件信息-->
+		<action name="delContractAttamentAction" class="zdAction" method="delContractAttament">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--下载合同图片-->
+		<action name="downloadContractPicAction" class="zdAction" method="downloadContractPic">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--	下载合同附件	-->
+		<action name="downloadContractAttachmentAction" class="zdAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">downloadContractAttachment</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<!--获取 代理协议信息-->
+		<action name="getAgreementAction" class="zdAction" method="getAgreementList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存代理协议信息-->
+		<action name="saveAgreementAction" class="zdAction" method="saveAgreement">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改 代理协议信息-->
+		<action name="updateAgreementAction" class="zdAction" method="updateAgreement">
+			<result name="success">/result.jsp</result>
+<!--			 配置名字为fileUpload的拦截器 -->
+<!--		      <interceptor-ref name="fileUploadStack">-->
+<!--		        <param name="maximumSize">8701096</param>-->
+<!--		      </interceptor-ref>-->
+<!--		    <interceptor-ref name="defaultStack"></interceptor-ref>-->
+		</action>
+		<!--删除 代理协议信息-->
+		<action name="delAgreementAction" class="zdAction" method="delAgreement">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--查询图片-->
+		<action name="downloadAgreementImgAction" class="zdAction" method="downloadAgreementImg">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除临时图片-->
+		<action name="deleteTempImgAction" class="zdAction" method="deleteTempImg">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 联系人、合同、代理协议 End -->
+		
+		<!-- 事件信息字典 -->
+		<!--获取事件信息-->
+		<action name="getEventTypeAction" class="zdAction" method="getEventTypeList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存事件信息-->
+		<action name="saveEventTypeAction" class="zdAction" method="saveEventType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改 事件信息-->
+		<action name="updateEventTypeAction" class="zdAction" method="updateEventType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除 事件信息-->
+		<action name="delEventTypeAction" class="zdAction" method="delEventType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 事件信息字典 End -->
+		<!-- 机构字典    机构联系人  机构资历-->
+		<!--获取机构信息-->
+		<action name="getAgencyAction" class="zdAction" method="getAgencyList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--检查机构名称已存在-->
+		<action name="checkAgencyNameAction" class="zdAction" method="checkAgencyName">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存机构信息-->
+		<action name="saveAgencyAction" class="zdAction" method="saveCAgency">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改机构信息-->
+		<action name="updateAgencyAction" class="zdAction" method="updateCAgency">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除机构信息-->
+		<action name="delAgencyAction" class="zdAction" method="delCAgency">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取机构联系人信息-->
+		<action name="queryAgencyContactAction" class="zdAction" method="queCAgentyContactList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取机构联系人信息（分页）-->
+		<action name="getAgencyContactAction" class="zdAction" method="getCAgencyContactList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取机构联系人详细信息 -->
+		<action name="getAgencyContactByIDAction" class="zdAction" method="getAgencyContactByID">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 增加机构联系人信息 -->
+		<action name="saveAgencyContactAction" class="zdAction" method="saveCAgencyContact">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改机构联系人信息 -->
+		<action name="updateAgencyContactAction" class="zdAction" method="updateCAgencyContact">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除机构联系人信息 -->
+		<action name="delAgencyContactAction" class="zdAction" method="delCAgencyContact">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取机构备注信息 -->
+		<action name="getAgencyInfoAction" class="zdAction" method="getCAgencyInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 更新机构备注信息 -->
+		<action name="updateAgencyInfoAction" class="zdAction" method="updateCAgencyInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取机构资质信息-->
+		<action name="getAgencyQulificationAction" class="zdAction" method="getAgencyQulificationList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存机构资质信息-->
+		<action name="saveAgencyQulificationAction" class="zdAction" method="saveAgencyQulification">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除机构资质信息-->
+		<action name="delAgencyQulificationAction" class="zdAction" method="delAgencyQulification">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--载入机构资质图片-->
+		<action name="downAgencyQulificationImgAction" class="zdAction" method="downAgencyQulificationImg">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!--获取机构地址信息-->
+		<action name="getAgencyAddressList" class="zdAction" method="getAgencyAddressList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取机构地址信息-->
+		<action name="getCAgencyAddressListByCode" class="zdAction" method="getCAgencyAddressListByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存机构地址信息-->
+		<action name="saveAgencyAddress" class="zdAction" method="saveAgencyAddress">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--保存机构地址信息-->
+		<action name="updateAgencyAddress" class="zdAction" method="updateAgencyAddress">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除机构地址信息-->
+		<action name="delAgencyAddress" class="zdAction" method="delAgencyAddress">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 机构字典 机构联系人 机构资历End -->
+		
+		<!-- 经理职权字典-->
+		<!--获取经理信息-->
+		<action name="getDictManagerAuthorityListAction" class="zdAction" method="getManagerAuthority">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--添加经理信息-->
+		<action name="saveDictManagerAuthorityListAction" class="zdAction" method="saveManagerAuthority">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除经理信息-->
+		<action name="delDictManagerAuthorityListAction" class="zdAction" method="delManagerAuthority">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取经理-员工信息（byID)-->
+		<action name="getDictManagerAuthorityEmpListAction" class="zdAction" method="getManagerAuthorityEmp">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--添加经理-员工信息-->
+		<action name="saveDictManagerAuthorityEmpListAction" class="zdAction" method="saveManagerAuthorityEmp">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除经理-员工信息-->
+		<action name="delDictManagerAuthorityEmpListAction" class="zdAction" method="delManagerAuthorityEmp">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 经理职权字典End -->
+		
+		<!-- 员工-医疗机构字典-->
+		<!--获取员工信息-->
+		<action name="getDictAgencyEmployeeAction" class="zdAction" method="getAgencyEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--添加员工信息-->
+		<action name="saveDictAgencyEmployeeAction" class="zdAction" method="saveAgencyEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除员工信息-->
+		<action name="delDictAgencyEmployeeAction" class="zdAction" method="delAgencyEmployee">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获取员工-医疗机构信息（byID)-->
+		<action name="getDictAgencyEmployeeDetailAction" class="zdAction" method="getAgencyEmployeeDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--添加员工-医疗机构信息-->
+		<action name="saveDictAgencyEmployeeDetailAction" class="zdAction" method="saveAgencyEmployeeDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除员工-医疗机构信息-->
+		<action name="delDictAgencyEmployeeDetailAction" class="zdAction" method="delAgencyEmployeeDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--批量添加医疗机构信息-->
+		<action name="batchAddAgencyAction" class="zdAction" method="batchAddAgency">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 员工-医疗机构字典End -->
+		
+		<!-- 工作日字典Action -->
+		<!-- 获取工作日详细信息 -->
+		<action name="getDictworkDayByIDAction" class="zdAction" method="getDictWorkDayByID">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 增加工作日信息 -->
+		<action name="saveDictworkDayAction" class="zdAction" method="saveDictworkDay">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改工作日信息 -->
+		<action name="updateDictworkDayAction" class="zdAction" method="updateDictworkDay">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除工作日信息 -->
+		<action name="delDictworkDayAction" class="zdAction" method="delDictworkDay">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获得Cassette信息-->
+		<action name="getCassetteAction" class="zdAction" method="getCassetteList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--获得药盒字典分类名-->
+		<action name="getCasCatalogAction" class="zdAction" method="getCasCatalogList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--添加药盒操作字典项-->
+		<action name="saveAddDictCasAction" class="zdAction" method="saveAddDictCas">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--修改药盒操作字典项-->
+		<action name="updateDictCasAction" class="zdAction" method="updateDictCas">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除药盒操作字典项-->
+		<action name="delDictCasCodeAction" class="zdAction" method="delDictCas">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--根据catalog获取编号列表-->
+		<action name="getDictCasListAction" class="zdAction" method="getDictCasList">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 工作日字典End -->
+		
+		<!-- 预留列表  Bridge -->
+		
+		<!-- 预留列表  Bridge  END-->
+	</package>
+</struts>    

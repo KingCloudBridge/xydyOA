@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="product">
+  <class name="CPBom" table="cp_bom">
+
+    <id name="bom_id" type="java.lang.Integer">
+      <column name="bom_id"/>
+      <generator class="native"/>
+    </id>
+
+    <property name="product_code" type="java.lang.String">
+      <column name="product_code" length="50"/>
+    </property>
+    <property name="product_name" type="java.lang.String">
+      <column name="product_name" length="100"/>
+    </property>
+    <property name="part_id" type="java.lang.Integer">
+      <column name="part_id"/>
+    </property>
+    <property name="part_code" type="java.lang.String">
+      <column name="part_code" length="50"/>
+    </property>
+    <property name="part_name" type="java.lang.String">
+      <column name="part_name" length="100"/>
+    </property>
+    <property name="part_spec" type="java.lang.String">
+      <column name="part_spec" length="200"/>
+    </property>
+    <property name="need_qty" type="java.lang.Double">
+      <column name="need_qty"/>
+    </property>
+    <property name="bom_version" type="java.lang.String">
+      <column name="bom_version" length="20"/>
+    </property>
+    <property name="create_time" type="java.util.Date">
+      <column name="create_time"/>
+    </property>
+    <property name="remark" type="java.lang.String">
+      <column name="remark" length="500"/>
+    </property>
+
+  </class>
+</hibernate-mapping>

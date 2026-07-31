@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="product">
+    <class name="CPSupplier" table="zd_cp_supplier" dynamic-update="true">
+
+        <!-- 主键ID 自增 -->
+        <id name="supplier_id" type="java.lang.Integer">
+            <column name="supplier_id" />
+            <generator class="native" />
+        </id>
+
+        <!-- 供应商编码 -->
+        <property name="supplier_code" type="java.lang.String">
+            <column name="supplier_code" length="50" not-null="false" />
+        </property>
+
+        <!-- 供应商名称 -->
+        <property name="supplier_name" type="java.lang.String">
+            <column name="supplier_name" length="100" not-null="true" />
+        </property>
+
+        <!-- 联系人 -->
+        <property name="contact" type="java.lang.String">
+            <column name="contact" length="50" not-null="false" />
+        </property>
+
+        <!-- 联系电话 -->
+        <property name="phone" type="java.lang.String">
+            <column name="phone" length="30" not-null="false" />
+        </property>
+
+        <!-- 供应类型 -->
+        <property name="supply_type" type="java.lang.String">
+            <column name="supply_type" length="50" not-null="false" />
+        </property>
+
+        <!-- 地址 -->
+        <property name="address" type="java.lang.String">
+            <column name="address" length="200" not-null="false" />
+        </property>
+
+        <!-- 状态 -->
+        <property name="status" type="java.lang.Integer">
+            <column name="status" not-null="false" />
+        </property>
+
+        <!-- 创建时间 -->
+        <property name="create_time" type="java.util.Date">
+            <column name="create_time" length="19" not-null="false" />
+        </property>
+
+        <!-- 备注 -->
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="500" not-null="false" />
+        </property>
+
+    </class>
+</hibernate-mapping>

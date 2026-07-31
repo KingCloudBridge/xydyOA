@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<!-- 系统操作日志 -->
+	<package name="xtLog" extends="struts-default" namespace="/misc/xtLog">
+		<action name="list" class="xtLogAction" method="list">
+			<result>/result.jsp</result>
+		</action>
+	</package>
+	<!-- 工作日志日志 -->
+	<package name="workLogs" extends="struts-default" namespace="/workLogs">
+		<action name="feeList" class="workLogsAction" method="feeList">
+			<result>/result.jsp</result>
+		</action>
+		<action name="list" class="workLogsAction" method="list">
+			<result>/result.jsp</result>
+		</action>
+		<action name="deleteLog" class="workLogsAction" method="deleteLog">
+			<result>/result.jsp</result>
+		</action>
+		<action name="updateLog" class="workLogsAction" method="updateLog">
+			<result>/result.jsp</result>
+		</action>
+	</package>
+</struts>    

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.PurchaseOrder" table="m_purchase_order">
+	
+		<id name="order_id" type="java.lang.Integer">
+			<column name="order_id" />
+			<generator class="native" />
+		</id>
+		<property name="order_no" type="java.lang.String">
+			<column name="order_no" />
+		</property>
+		<property name="is_inland" type="java.lang.String">
+			<column name="is_inland" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="order_emp" type="java.lang.String">
+			<column name="order_emp" />
+		</property>
+		<property name="order_emp_name" type="java.lang.String">
+			<column name="order_emp_name" />
+		</property>
+		<property name="order_time" type="java.util.Date">
+			<column name="order_time" />
+		</property>
+		<property name="finish_flag" type="java.lang.String">
+			<column name="finish_flag" />
+		</property>
+		<property name="req_id" type="java.lang.Integer">
+			<column name="req_id" />
+		</property>
+		<property name="file_name" type="java.lang.String">
+			<column name="file_name" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

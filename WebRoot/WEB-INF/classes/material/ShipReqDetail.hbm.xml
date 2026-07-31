@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.ShipReqDetail" table="m_ship_req_detail">
+		<composite-id> 
+            <key-property name="ship_id" column="ship_id" type="java.lang.Integer"/>
+            <key-property name="s_id" column="s_id" type="java.lang.Integer"/>
+        </composite-id> 
+        <property name="kind" type="java.lang.String">
+			<column name="kind" />
+		</property>
+		<property name="name" type="java.lang.String">
+			<column name="name" />
+		</property>
+		<property name="alias" type="java.lang.String">
+			<column name="alias" />
+		</property>
+		<property name="spec" type="java.lang.String">
+			<column name="spec" />
+		</property>
+		<property name="lot_no" type="java.lang.String">
+			<column name="lot_no" />
+		</property>
+		<property name="order_amount" type="java.lang.Integer">
+			<column name="order_amount" />
+		</property>
+		<property name="amount" type="java.lang.Integer">
+			<column name="amount" />
+		</property>
+		<property name="unit" type="java.lang.String">
+			<column name="unit" />
+		</property>
+		<property name="price" type="java.math.BigDecimal">
+			<column name="price" />
+		</property>
+		<property name="money" type="java.math.BigDecimal">
+			<column name="money" />
+		</property>
+		<property name="ship_time" type="java.util.Date">
+			<column name="ship_time" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

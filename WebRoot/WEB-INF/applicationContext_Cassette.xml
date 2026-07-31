@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:p="http://www.springframework.org/schema/p" xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+      http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+      http://www.springframework.org/schema/tx
+      http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+      http://www.springframework.org/schema/aop
+      http://www.springframework.org/schema/aop/spring-aop-3.0.xsd">
+	<!-- 药盒管理 -->
+	<bean id="cassetteDao" class="dao.CassetteDaoImp">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+	</bean>
+	<bean id="cassetteService" class="service.CassetteServiceImp">
+		<property name="commonDao" ref="commonDao"></property>
+		<property name="messageDao" ref="messageDao"></property>
+		<property name="financialDao" ref="financialDao"></property>
+		<property name="cassetteDao" ref="cassetteDao"></property>
+	</bean>
+		<!--字典  -->
+	<bean id="zdDao" class="dao.ZdDaoImp">
+		<property name="hibernateTemplate">
+			<ref bean="hibernateTemplate" />
+		</property>
+	</bean>
+	<bean id="cassetteAction" class="action.CassetteAction" scope="prototype">
+		<property name="cassetteService" ref="cassetteService"></property>
+		<property name="commonDao" ref="commonDao"></property>
+		<property name="zdDao" ref="zdDao"></property>
+	</bean>
+</beans>

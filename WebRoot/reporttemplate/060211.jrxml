@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="060211" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isIgnorePagination="true" uuid="61278469-a91e-48fa-aedc-ce12c0f10bff">
+	<property name="ireport.zoom" value="1.771561000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT a.reg_date,a.source_hosp,a.drug_code,a.drug_goodsname,a.drug_name,a.drug_spec ,c.name as manufacture_name,a.cup,a.vane,a.slidingholder ,a.tip,a.partition_plate,a.ppheight,a.rpm,a.drug_type,a.shape_pattern,a.drug_length,a.drug_depth,a.drug_width,case a.open_flag when 0 then '未开放' when 1 then '开放' when 2 then '作废' else a.open_flag end as open_flag,a.remark1 FROM dbo.yh_druginfo a left join dbo.yh_manufacture c on a.manufacture = c.code]]>
+	</queryString>
+	<field name="reg_date" class="java.sql.Timestamp"/>
+	<field name="source_hosp" class="java.lang.String"/>
+	<field name="drug_code" class="java.lang.String"/>
+	<field name="drug_goodsname" class="java.lang.String"/>
+	<field name="drug_name" class="java.lang.String"/>
+	<field name="drug_spec" class="java.lang.String"/>
+	<field name="manufacture_name" class="java.lang.String"/>
+	<field name="cup" class="java.lang.String"/>
+	<field name="vane" class="java.lang.String"/>
+	<field name="slidingholder" class="java.lang.Integer"/>
+	<field name="tip" class="java.lang.Integer"/>
+	<field name="partition_plate" class="java.lang.String"/>
+	<field name="ppheight" class="java.math.BigDecimal"/>
+	<field name="rpm" class="java.lang.String"/>
+	<field name="drug_type" class="java.lang.String"/>
+	<field name="shape_pattern" class="java.lang.String"/>
+	<field name="drug_length" class="java.math.BigDecimal"/>
+	<field name="drug_depth" class="java.math.BigDecimal"/>
+	<field name="drug_width" class="java.math.BigDecimal"/>
+	<field name="open_flag" class="java.lang.String"/>
+	<field name="remark1" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="37" splitType="Stretch">
+			<staticText>
+				<reportElement x="174" y="0" width="161" height="37" uuid="831523f1-6ba0-449e-95f2-e1fa7606660a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="24" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药品信息字典]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="27" height="20" uuid="fcbe025e-8520-47e2-a4f8-e7eb5c71abc9"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药品编号	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="73" y="0" width="80" height="20" uuid="f313bfea-33c0-4a69-927b-aa6fdf5d1a66"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药品通用名]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="27" y="0" width="46" height="20" uuid="c0e383a1-1ce2-4daa-9218-22e3d9b5b6dc"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药品商用名	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="185" y="0" width="130" height="20" uuid="2412cc51-3f21-4eab-ae79-35dd09937016"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[厂家]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="0" width="30" height="20" uuid="b0abce23-26c7-4e86-9925-ae18314d56e8"/>
+				<text><![CDATA[高低杯]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="345" y="0" width="30" height="20" uuid="f2e38b23-7d8a-40ee-aace-0a37f44fb73f"/>
+				<text><![CDATA[羽根]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="375" y="0" width="30" height="20" uuid="b17122c7-47bd-4611-84af-fde7fa53c6e6"/>
+				<text><![CDATA[杯号]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="405" y="0" width="30" height="20" uuid="85000aed-9663-49fe-9295-ce259a1c83c0"/>
+				<text><![CDATA[下出口]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="435" y="0" width="30" height="20" uuid="90bba2b7-987f-4cab-870e-25c46c91cafc"/>
+				<text><![CDATA[挡片]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="465" y="0" width="30" height="20" uuid="4f5001c9-c25c-46e2-9684-48467ddd6f66"/>
+				<text><![CDATA[十转]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="528" y="0" width="27" height="20" uuid="ca023947-d863-48af-8d39-8f8a1457b248"/>
+				<text><![CDATA[备注]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="153" y="0" width="32" height="20" uuid="f5462ef9-bdb1-4461-8a1e-e8e45f3e14c2"/>
+				<text><![CDATA[规格]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="495" y="0" width="33" height="20" uuid="d32fd503-012c-4cc0-86dc-dbe8cd7d7003"/>
+				<text><![CDATA[状态]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="27" height="20" uuid="a2fbb769-f0d4-4660-a2ca-f3ca38b51d83"/>
+				<textElement>
+					<font size="6" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_code}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="73" y="0" width="80" height="20" uuid="6a02b81a-5b65-432e-b667-2a233f9c2bf4"/>
+				<textElement>
+					<font size="6" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_name}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="27" y="0" width="46" height="20" uuid="ecd7ee19-c507-4928-acd6-60c648999408"/>
+				<textElement>
+					<font size="6" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_goodsname}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="0" width="130" height="20" uuid="dc5f54f0-9d94-4bd2-be3d-9d0c6293f0f4"/>
+				<textElement>
+					<font size="6" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{manufacture_name}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="315" y="0" width="30" height="20" uuid="dedb0a0d-bd74-4524-b3fb-f92a405035ac"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cup}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="345" y="0" width="30" height="20" uuid="2fe6b0bc-3176-46fa-9f43-51f780bdaa07"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vane}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="375" y="0" width="30" height="20" uuid="b2ee8359-f409-45ff-b07d-71aaf811c128"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{slidingholder}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="405" y="0" width="30" height="20" uuid="d74e7d28-14da-4fab-a027-4ee9839749db"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tip}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="435" y="0" width="30" height="20" uuid="cde55fb4-20df-4131-949a-eed8a8248530"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partition_plate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="465" y="0" width="30" height="20" uuid="147a36a1-7ff0-40a8-aca0-a856313f2178"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rpm}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="528" y="0" width="27" height="20" uuid="3add3912-971f-4bb5-931b-6a06a25bd6ca"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{remark1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="153" y="0" width="32" height="20" uuid="08a6db01-2abe-4c9e-9cf7-ba1b84959dbb"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_spec}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="495" y="0" width="33" height="20" uuid="f90b66e2-d1c6-4909-91dd-055ce84f64b3"/>
+				<textElement>
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{open_flag}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

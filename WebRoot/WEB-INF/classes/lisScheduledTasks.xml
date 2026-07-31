@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<!--
+		<bean id="唯一标识" desc="说明" ref="引用的实体Bean或SQL语句" fileName="保存时的文件名"/>
+	-->
+<lisScheduledTasks>
+	<dictTasks>
+		<group1>
+			<bean id="Employee" desc="员工字典"
+				ref="select code AS code,name AS name,py_code AS py_code,contact_weichat_no AS d_code from xt_employee where deleted_flag='0'"
+				fileName="dict_emp_data.txt" />
+			<bean id="Dept" desc="部门字典"
+				ref="select code,name,py_code,d_code from xt_dept where deleted_flag='0'"
+				fileName="dict_dept_data.txt" />
+			<bean id="Province" desc="省份字典"
+				ref="select code,name,py_code from c_province" fileName="dict_province_data.txt" />
+			<bean id="City" desc="城市字典"
+				ref="select code,name,code_sort,province_code from c_city" fileName="dict_city_data.txt" />
+			<bean id="SubDept" desc="子部门字典"
+				ref="select code,name,code_sort,dept_code from xt_sub_dept" fileName="dict_sub_dept_data.txt" />
+		</group1>
+		<group2>
+			<bean id="CBuyers" desc="买方字典"
+				ref="select agency_code as code,agency_name AS name,py_code from c_agency where status='1'"
+				fileName="dict_buyers_data.txt" />
+			<bean id="DictSupplierData" desc="供货商字典字典"
+				ref="SELECT agency_code AS code,agency_name AS name,py_code FROM dbo.c_agency WHERE agency_type = '3'"
+				fileName="dict_supplier_data.txt" />
+			<bean id="CProjectTeamMember" desc="项目团队字典"
+				ref="select team_code as code,team_name as name,py_code from c_project_team_member where status='1'"
+				fileName="dict_team_member_data.txt" />
+			<bean id="CAgency" desc="客户字典"
+				ref="select agency_code as code,agency_name as name,py_code from c_agency where status='1'"
+				fileName="dict_agency_data.txt" />
+			<bean id="AgecyFilter" desc="客户字典(筛选)"
+				ref="select AGENCY.agency_code as code,AGENCY.agency_name as name,AGENCY.py_code as py_code, AGEEMP.emp_code as code_ref from dbo.c_agency AGENCY left join dbo.c_agency_employee AGEEMP on AGENCY.agency_code=AGEEMP.agency_code where status = '1'"
+				fileName="dict_agency_filter_data.txt" />
+			<bean id="Contacts" desc="联系人字典"
+				ref="select cont_code code,cont_name name,py_code from c_contacts where status='1'"
+				fileName="dict_contacts_data.txt" />
+			<bean id="ContactsFilter" desc="联系人字典(筛选)"
+				ref="select CONTACTS.cont_code AS code,CONTACTS.cont_name AS name,CONTACTS.py_code AS py_code,AGEEMP.emp_code as code_ref,AGENCY.agency_code as id_ref FROM dbo.c_contacts CONTACTS left join dbo.c_agency_contact AGECON on AGECON.contact_code=CONTACTS.cont_code left join dbo.c_agency AGENCY on AGENCY.agency_code=AGECON.agency_code left join dbo.c_agency_employee AGEEMP on AGEEMP.agency_code=AGENCY.agency_code where CONTACTS.status = '1'"
+				fileName="dict_contacts_filter_data.txt" />
+			<bean id="CProjectInfo" desc="项目字典"
+				ref="select prj_code as code,prj_name as name,py_code from c_project_info where status='1'"				
+				fileName="dict_project_data.txt" />
+			<bean id="CProjectInfoFilter" desc="项目字典（筛选）"
+				ref="select prj_code as code,prj_name as name,py_code,hosp_code as d_code from c_project_info where status='1'"				
+				fileName="dict_project_filter_data.txt" />
+			<bean id="EventType" desc="事件类型字典"
+				ref="select code as code,name as name, event_schema as d_code from dbo.c_event_type"
+				fileName="dict_event_data.txt" />
+			<bean id="CLeaveType" desc="请假类型字典"
+				ref="select code as code,name as name,py_code from c_leave_type"
+				fileName="dict_leave_type_data.txt" />
+			<bean id="COvertimeType" desc="加班类型字典"
+				ref="select code as code,name as name,py_code from c_overtime_type"
+				fileName="dict_overtime_type_data.txt" />
+			<bean id="CContract" desc="合同字典"
+				ref="select contract_code as code,contract_content as name from c_contract "
+				fileName="dict_contract_data.txt" />
+			<bean id="CContractAttachment" desc="合同附件字典"
+				ref="select contract_code ,item_id code,file_name name from c_contract_attachment where file_type = 'jpg' "  fileName="dict_contractattchment_data.txt" />
+			<bean id="YhPartType" desc="羽根类型字典"
+				ref="select part_subtype as code,part_subtype as name,py_code from yh_part_type where part_type = '01' "  fileName="dict_yhparttype_data.txt" />
+			<bean id="CAtfType" desc="分包机类型字典"
+				ref="select atf_type as name from yh_atf_type_info"  fileName="dict_atftype_data.txt" />
+			<bean id="YhManufacture" desc="药盒厂家字典"
+				ref="select code,name,py_code from dbo.yh_manufacture"  fileName="dict_yhmanufacture_data.txt" />	
+			<bean id="CAgencyAuth" desc="代理商字典" fileName="dict_agencyauth_data.txt" 
+				ref="select agency_code as code,agency_name as name,py_code from c_agency where status='1' and (agency_type = '1' OR agency_type = '0')"/>
+			<bean id="Yhpartinfo" desc="零件信息字典" 
+				ref="select part_code as code,part_name as name,'' as py_code from dbo.yh_partinfo "
+				fileName="dict_yhpartinfo_data.txt"  />
+			<bean id="YhPartGGType" desc="零件规格字典"  
+				ref="select a.part_spec as code,a.part_spec as name,dbo.getpy(a.part_spec) as code_sort,a.part_code as province_code from dbo.yh_part_acct_detail a left join dbo.yh_partinfo info on info.part_code = a.part_code"
+				fileName="dict_partggtype_data.txt"/>
+			<bean id="CAgencyAuth_All" desc="代理商汇总字典"  
+				ref="select agency_code as code,agency_name as name,py_code from c_agency where status='1'"
+				fileName="dict_agencyauth_all_data.txt"/>
+			<bean id="DrugInfo" desc="药品信息字典"  
+				ref="select drug_code as code,drug_name as name,py_code from dbo.yh_druginfo  where open_flag = '1'"
+				fileName="dict_druginfo_all_data.txt"/>
+			<bean id="YhPartVoucherInType" desc="零件入库字典"  
+				ref="select code,name,py_code from dbo.yh_dict_code where catalog = 'part' and code like '1%'"
+				fileName="dict_yh_part_voucher_in_data.txt"/>
+			<bean id="YhPartVoucherOutType" desc="零件出库字典"  
+				ref="select code,name,py_code from dbo.yh_dict_code where catalog = 'part' and code like '2%'"
+				fileName="dict_yh_part_voucher_out_data.txt"/>
+				<bean id="YhCasVoucherInType" desc="药盒入库字典"  
+				ref="select code,name,py_code from dbo.yh_dict_code where catalog = 'cas' and code like '1%' "
+				fileName="dict_yh_cas_voucher_in_data.txt"/>
+			<bean id="YhCasVoucherOutType" desc="药盒出库字典"  
+				ref="select code,name,py_code from dbo.yh_dict_code where catalog = 'cas' and code like '2%'"
+				fileName="dict_yh_cas_voucher_out_data.txt"/>
+			<bean id="YhCasOrderInfoType" desc="药盒订单字典"  
+				ref="select order_no as code,order_no as name from dbo.yh_cassette_order_info"
+				fileName="dict_yh_cas_order_info_data.txt"/>
+			<bean id="YhCasAsmInfo" desc="药盒装配订单字典"  
+				ref="select asm_id as code,asm_id as name from dbo.yh_cassette_assemble_info"
+				fileName="dict_yh_cas_asm_info_data.txt"/>
+		</group2>
+	</dictTasks>
+</lisScheduledTasks> 

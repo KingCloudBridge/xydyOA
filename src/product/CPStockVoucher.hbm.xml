@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="product.CPStockVoucher" table="cp_stock_voucher" catalog="dbo">
+        
+        <id name="voucher_id" type="java.lang.Integer">
+            <column name="voucher_id" />
+            <generator class="identity" />
+        </id>
+        
+        <property name="voucher_no" type="java.lang.String">
+            <column name="voucher_no" length="24" />
+        </property>
+        
+        <property name="voucher_date" type="java.util.Date">
+            <column name="voucher_date" length="23" />
+        </property>
+        
+        <property name="acct_type" type="java.lang.String">
+            <column name="acct_type" length="2" />
+        </property>
+        
+        <property name="order_no" type="java.lang.String">
+            <column name="order_no" length="24" />
+        </property>
+        
+        <property name="project_name" type="java.lang.String">
+            <column name="project_name" length="100" />
+        </property>
+        
+        <property name="product_model" type="java.lang.String">
+            <column name="product_model" length="100" />
+        </property>
+        
+        <property name="warehouse_location" type="java.lang.String">
+            <column name="warehouse_location" length="100" />
+        </property>
+        
+        <property name="receiver" type="java.lang.String">
+            <column name="receiver" length="32" />
+        </property>
+        
+        <property name="receive_time" type="java.util.Date">
+            <column name="receive_time" length="23" />
+        </property>
+        
+        <property name="out_emp" type="java.lang.String">
+            <column name="out_emp" length="50" />
+        </property>
+        
+        <property name="out_time" type="java.util.Date">
+            <column name="out_time" length="23" />
+        </property>
+        
+        <property name="opt_emp" type="java.lang.String">
+            <column name="opt_emp" length="32" />
+        </property>
+        
+        <property name="confirm_emp" type="java.lang.String">
+            <column name="confirm_emp" length="32" />
+        </property>
+        
+        <property name="confirm_date" type="java.util.Date">
+            <column name="confirm_date" length="23" />
+        </property>
+        
+        <property name="confirm_flag" type="java.lang.String">
+            <column name="confirm_flag" length="1" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="255" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-module
+  type="WEB"
+  name="xydyOA"
+  id="myeclipse.1436153088717"
+  context-root="/xydyOA"
+  j2ee-spec="5.0"
+  archive="xydyOA.war">
+  <attributes>
+    <attribute name="webrootdir" value="WebRoot" />
+  </attributes>
+</project-module>
+

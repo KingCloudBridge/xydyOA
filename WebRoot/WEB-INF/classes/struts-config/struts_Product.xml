@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<package name="product" extends="struts-default" namespace="/product">
+		
+		<!-- 设备耗材列表 -->
+		<action name="getCPPartListAction" class="productAction" method="getCPPartList">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存/修改零件 -->
+		<action name="saveCPPartAction" class="productAction" method="saveCPPart">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 删除零件 -->
+		<action name="delCPPartAction" class="productAction" method="delCPPart">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- ==================== BOM 字典维护 ==================== -->
+		<!-- BOM列表查询 -->
+		<action name="getCPBomListAction" class="productAction" method="getCPBomList">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存/修改BOM -->
+		<action name="saveCPBomAction" class="productAction" method="saveCPBom">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 删除BOM -->
+		<action name="delCPBomAction" class="productAction" method="delCPBom">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- BOM Excel导入 -->
+		<action name="importCPBomAction" class="productAction" method="importCPBom">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 供应商列表查询 -->
+		<action name="getCPSupplierListAction" class="productAction" method="getCPSupplierList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存/修改供应商 -->
+		<action name="saveCPSupplierAction" class="productAction" method="saveCPSupplier">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 删除供应商 -->
+		<action name="delCPSupplierAction" class="productAction" method="delCPSupplier">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 零件供应商关联分页查询 -->
+		<action name="getCPPartSupplierListAction" class="productAction" method="getCPPartSupplierList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存/修改零件供应商关联 -->
+		<action name="saveCPPartSupplierAction" class="productAction" method="saveCPPartSupplier">
+		    <result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除零件供应商关联 -->
+		<action name="delCPPartSupplierAction" class="productAction" method="delCPPartSupplier">
+		    <result name="success">/result.jsp</result>
+		</action>
+
+        <!-- ==================== 采购申请模块（统一现有命名规范） ==================== -->
+        <!-- 采购申请主表分页列表 -->
+        <action name="getCPPurchaseApplyListAction" class="productAction" method="getCPPurchaseApplyList">
+            <result name="success">/result.jsp</result>
+        </action>
+
+        <!-- 采购申请明细列表（根据apply_id查询） -->
+        <action name="getCPPurchaseApplyDetailListAction" class="productAction" method="getCPPurchaseApplyDetailList">
+            <result name="success">/result.jsp</result>
+        </action>
+
+        <!-- 新增/编辑采购申请 -->
+		<action name="saveCPPurchaseApplyAction" class="productAction" method="saveCPPurchaseApply">
+		    <interceptor-ref name="fileUpload">
+		        <param name="maximumSize">10485760</param>
+		    </interceptor-ref>
+		    <interceptor-ref name="defaultStack" />
+		    <result name="success">/result.jsp</result>
+		</action>
+
+        <!-- 删除采购申请 -->
+        <action name="delCPPurchaseApplyAction" class="productAction" method="delCPPurchaseApply">
+            <result name="success">/result.jsp</result>
+        </action>
+        
+        <!-- 删除单条采购明细 -->
+        <action name="delCPPurchaseApplyDetailAction" class="productAction" method="delCPPurchaseApplyDetail">
+            <result name="success">/result.jsp</result>
+        </action>
+        
+        <!-- ==================== 采购申请审批 ==================== -->
+        <!-- 审批采购申请 -->
+        <action name="approveCPPurchaseApplyAction" class="productAction" method="approveCPPurchaseApply">
+            <result name="success">/result.jsp</result>
+        </action>
+        
+        <!-- 主表查询 -->
+	    <action name="getCPStockVoucherInListAction" class="productAction" method="getCPStockVoucherInList">
+	        <result name="success">/result.jsp</result>
+	    </action>
+	    <!-- 明细查询 -->
+	    <action name="getCPStockVoucherDetailInListAction" class="productAction" method="getCPStockVoucherDetailInList">
+	        <result name="success">/result.jsp</result>
+	    </action>
+	    
+	    <!-- 删除零件入库单（先删明细cp_stock_acct_detail，再删主表cp_stock_voucher） -->
+		<action name="delCPStockVoucherInAction" class="productAction" method="delCPStockVoucherIn">
+		    <result name="success"></result>
+		</action>
+		
+		<!-- 库存台账查询 -->
+		<action name="getCPStockAcctDetailListAction" class="productAction" method="getCPStockAcctDetailList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 零件出入库流水查询 -->
+		<action name="getCPStockAcctFlowListAction" class="productAction" method="getCPStockAcctFlowList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 审核入库单 -->
+		<action name="confirmCPStockVoucherInAction" class="productAction" method="confirmCPStockVoucherIn">
+		    <result name="success">/result.jsp</result>
+		</action>
+		<!-- ==================== 设备整机出库单模块 ==================== -->
+		<action name="getCPDeviceOrderListAction" class="productAction" method="getCPDeviceOrderList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="getCPDeviceOrderDetailListAction" class="productAction" method="getCPDeviceOrderDetailList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="saveCPDeviceOrderAction" class="productAction" method="saveCPDeviceOrder">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="delCPDeviceOrderAction" class="productAction" method="delCPDeviceOrder">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="confirmCPDeviceOrderAction" class="productAction" method="confirmCPDeviceOrder">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="getBomByProductCodeAction" class="productAction" method="getBomByProductCode">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- ==================== 零件出库单模块 ==================== -->		
+		<!-- 保存出库单 -->
+		<action name="saveCPStockVoucherOutAction" class="productAction" method="saveCPStockVoucherOut">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 删除出库单 -->
+		<action name="delCPStockVoucherOutAction" class="productAction" method="delCPStockVoucherOut">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 审核出库单 -->
+		<action name="confirmCPStockVoucherOutAction" class="productAction" method="confirmCPStockVoucherOut">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 查询零件库存 -->
+		<action name="getPartStockAction" class="productAction" method="getPartStock">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存供应商 + 零件-供应商关联 -->
+		<action name="saveCPPartSupplierWithSupplierAction" class="productAction" method="saveCPPartSupplierWithSupplier">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 保存入库单 -->
+		<action name="saveCPStockVoucherInAction" class="productAction" method="saveCPStockVoucherIn">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 删除入库单 -->
+		<action name="delCPStockVoucherInAction" class="productAction" method="delCPStockVoucherIn">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 出库单明细列表 -->
+		<action name="getCPStockVoucherDetailOutListAction" class="productAction" method="getCPStockVoucherDetailInList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 查询零件库存中的序列号 -->
+		<action name="getSnCodeByPartIdAction" class="productAction" method="getSnCodeByPartId">
+		    <result name="success">/result.jsp</result>
+		</action>
+		<!-- 出库单列表 -->
+		<action name="getCPStockVoucherOutListAction" class="productAction" method="getCPStockVoucherOutList">
+		    <result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 根据产品编码和版本号获取BOM中所有零件ID -->
+		<action name="getCPBomPartIdsByProductCodeAndVersionAction" class="action.ProductAction" method="getCPBomPartIdsByProductCodeAndVersion">
+   		    <result name="success">/result.jsp</result>
+		</action>
+		
+	</package>
+</struts>

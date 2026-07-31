@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<package name="material" extends="struts-default" namespace="/material">
+		<!-- 采购申请单 -->
+		<action name="getPurchaseReqPage" class="materialAction" method="getPurchaseReqPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createPurchaseReq" class="materialAction" method="createPurchaseReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updatePurchaseReq" class="materialAction" method="updatePurchaseReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delPurchaseReq" class="materialAction" method="delPurchaseReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 采购申请单明细 -->
+		<action name="getPurchaseReqDetailByCode" class="materialAction" method="getPurchaseReqDetailByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getPurchaseReqDetailByEmp" class="materialAction" method="getPurchaseReqDetailByEmp">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updatePurchaseReqDetail" class="materialAction" method="updatePurchaseReqDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delPurchaseReqDetail" class="materialAction" method="delPurchaseReqDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="confirmDept" class="materialAction" method="confirmDept">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createPurchaseOrder" class="materialAction" method="createPurchaseOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 采购订单  -->
+		<action name="getPurchaseOrderPage" class="materialAction" method="getPurchaseOrderPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createInStock" class="materialAction" method="createInStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="savePurchaseOrder" class="materialAction" method="savePurchaseOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updatePurchaseOrder" class="materialAction" method="updatePurchaseOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="canclePurchaseOrder" class="materialAction" method="canclePurchaseOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="uploadPurchaseOrder" class="materialAction" method="uploadPurchaseOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="downLoadFile" class="materialAction">
+			<result name="success" type="stream">
+				<!-- 指定文件类型 -->
+				<param name="contentType">${contentType}</param>
+				<!--默认就是inputStream,它将会指示StreamResult通过
+                   inputName属性值的getter和setter方法，如这里就是
+                   getInputStream()来获取下载文件的内容,意味着Action要有这个方法
+                -->
+                <param name="inputName">downLoadFile</param>
+                <!--默认为inline（在线打开）,设置为attachment将会告诉浏览器下载
+                                             该文件,filename指定下载文件时的文件名，若未指定将会以浏览器
+                                              页面名作为文件名,如：以download.action作为文件名
+                -->
+                <param name="contentDisposition">attachment;filename=${filename}</param>
+                <!--指定下载文件的缓冲大小-->
+                <param name="bufferSize">4096</param>
+			</result>
+		</action>
+		<!-- 采购订单明细  -->
+		<action name="getPurchaseOrderDetailByCode" class="materialAction" method="getPurchaseOrderDetailByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="savePurchaseOrderDetail" class="materialAction" method="savePurchaseOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updatePurchaseOrderDetail" class="materialAction" method="updatePurchaseOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delPurchaseOrderDetail" class="materialAction" method="delPurchaseOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 订单入库  -->
+		<action name="getInStockPage" class="materialAction" method="getInStockPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveInStock" class="materialAction" method="saveInStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateInStock" class="materialAction" method="updateInStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delInStock" class="materialAction" method="delInStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 订单入库明细  -->
+		<action name="getInStockDetailByCode" class="materialAction" method="getInStockDetailByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveInStockDetail" class="materialAction" method="saveInStockDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateInStockDetail" class="materialAction" method="updateInStockDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delInStockDetail" class="materialAction" method="delInStockDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 订单问题记录  -->
+		<action name="getInStockQuestionByCode" class="materialAction" method="getInStockQuestionByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveInStockQuestion" class="materialAction" method="saveInStockQuestion">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateInStockQuestion" class="materialAction" method="updateInStockQuestion">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delInStockQuestion" class="materialAction" method="delInStockQuestion">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 设备记录  -->
+		<action name="getInStockDeviceByCode" class="materialAction" method="getInStockDeviceByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveInStockDevice" class="materialAction" method="saveInStockDevice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateInStockDevice" class="materialAction" method="updateInStockDevice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delInStockDevice" class="materialAction" method="delInStockDevice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 销售订单  -->
+		<action name="getSaleOrderPage" class="materialAction" method="getSaleOrderPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createSaleOrder" class="materialAction" method="createSaleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="confirmSaleOrder" class="materialAction" method="confirmSaleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateSaleOrder" class="materialAction" method="updateSaleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delSaleOrder" class="materialAction" method="delSaleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="cancleSaleOrder" class="materialAction" method="cancleSaleOrder">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createWord" class="materialAction" method="createWord">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 订单入库明细  -->
+		<action name="getSaleOrderDetailByCode" class="materialAction" method="getSaleOrderDetailByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveSaleOrderDetail" class="materialAction" method="saveSaleOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateSaleOrderDetail" class="materialAction" method="updateSaleOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delSaleOrderDetail" class="materialAction" method="delSaleOrderDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 发货申请  -->
+		<action name="saveShipReq" class="materialAction" method="saveShipReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="createShipReq" class="materialAction" method="createShipReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getShipReqPage" class="materialAction" method="getShipReqPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateShipReq" class="materialAction" method="updateShipReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveExpress" class="materialAction" method="saveExpress">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 发货申请明细  -->
+		<action name="getShipReqDetailByCode" class="materialAction" method="getShipReqDetailByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveShipReqDetail" class="materialAction" method="saveShipReqDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateShipReqDetail" class="materialAction" method="updateShipReqDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delShipReqDetail" class="materialAction" method="delShipReqDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveShipReqLotNo" class="materialAction" method="saveShipReqLotNo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 发附件  -->
+		<action name="uploadShipReq" class="materialAction" method="uploadShipReq">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="uploadOutStock" class="materialAction" method="uploadOutStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="showShipReqAttachMent" class="materialAction" method="showShipReqAttachMent">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="confirmOutStock" class="materialAction" method="confirmOutStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 发票  -->
+		<action name="getInvoiceByCode" class="materialAction" method="getInvoiceByCode">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveResponseInvoice" class="materialAction" method="saveResponseInvoice">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 库存管理  -->
+		<action name="getStockPage" class="materialAction" method="getStockPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveStock" class="materialAction" method="saveStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateStock" class="materialAction" method="updateStock">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delStock" class="materialAction" method="delStock">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package>
+</struts>

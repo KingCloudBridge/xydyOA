@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="080801" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="88f020ae-0f1f-4895-856a-23d26f62fcbb">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="year" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select MONTH(asm_date) as month,a.hosp_code,c.agency_name,COUNT(distinct(a.asm_id)) as asm_count,COUNT(b.asm_id) as cas_count from dbo.yh_cassette_assemble_info a
+left join yh_cassette_assemble_detail b on a.asm_id = b.asm_id
+left join dbo.c_agency c on a.hosp_code = c.agency_code
+where year(asm_date) = $P{year}
+group by  MONTH(asm_date),a.hosp_code,c.agency_name]]>
+	</queryString>
+	<field name="month" class="java.lang.Integer"/>
+	<field name="hosp_code" class="java.lang.String"/>
+	<field name="agency_name" class="java.lang.String"/>
+	<field name="asm_count" class="java.lang.Integer"/>
+	<field name="cas_count" class="java.lang.Integer"/>
+	<group name="partId">
+		<groupExpression><![CDATA[]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="31" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="55" splitType="Stretch">
+			<textField>
+				<reportElement x="465" y="35" width="38" height="20" uuid="e87d23e5-ad5d-4cd7-a3b7-ac80701db73e"/>
+				<textElement textAlignment="Right">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA["第"+$V{PAGE_NUMBER}+" 页"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="35" width="44" height="20" uuid="16b2a73a-4c33-4c86-9ebd-75f84414e18a"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA["共 " + $V{PAGE_NUMBER}+" 页"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="195" y="9" width="185" height="36" uuid="12201a9e-b58e-436e-8202-b1b0dc2ccb67"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[统计已审批的药盒]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="23" width="532" height="1" uuid="b05022ea-13b0-4123-b443-b5f598fd4622"/>
+			</line>
+			<staticText>
+				<reportElement x="406" y="1" width="126" height="20" uuid="08271eab-f732-4934-899b-96bcba07619c"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药盒总数]]></text>
+			</staticText>
+			<line>
+				<reportElement x="405" y="1" width="1" height="22" uuid="b8b93430-12d0-47b8-b915-54e253f29ed9"/>
+			</line>
+			<line>
+				<reportElement x="0" y="1" width="1" height="22" uuid="c2553c5c-6f2d-49f3-b698-8be15c1c2024"/>
+			</line>
+			<staticText>
+				<reportElement x="50" y="1" width="224" height="20" uuid="0f45bc3a-4a1d-432d-8e4a-e419de543f66"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[医院]]></text>
+			</staticText>
+			<line>
+				<reportElement x="274" y="1" width="1" height="22" uuid="543903f0-f942-4cc5-a98e-89da2a88d434"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="533" height="1" uuid="99ac8602-01ef-4218-9086-552727b0cd86"/>
+			</line>
+			<line>
+				<reportElement x="532" y="1" width="1" height="22" uuid="f9c4f292-69e9-411b-8aae-cdc5340dd085"/>
+			</line>
+			<staticText>
+				<reportElement x="275" y="1" width="130" height="20" uuid="43072764-bff2-4a1f-96ef-5f01044ea0f1"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[装配单数]]></text>
+			</staticText>
+			<line>
+				<reportElement x="49" y="1" width="1" height="22" uuid="c16f545a-05db-4856-bec5-d3de78a315c8"/>
+			</line>
+			<staticText>
+				<reportElement x="1" y="1" width="48" height="22" uuid="f7e23128-66f0-438b-b13d-ee90b29bb1b9"/>
+				<textElement textAlignment="Center">
+					<font size="13" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[月份]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="21" width="532" height="1" uuid="df34f083-2115-415e-85a2-0f9152a98757"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="22" uuid="8beee286-c407-47a7-824b-58f2db914178"/>
+			</line>
+			<line>
+				<reportElement x="49" y="0" width="1" height="22" uuid="adab4ff1-d9d7-485c-b9f0-b67b73544cc0"/>
+			</line>
+			<line>
+				<reportElement x="274" y="0" width="1" height="22" uuid="78b36ae4-5f49-471c-93b7-315bf1d54f50"/>
+			</line>
+			<line>
+				<reportElement x="405" y="0" width="1" height="22" uuid="63d4473d-11df-4da5-8e2a-da09db7bd6da"/>
+			</line>
+			<line>
+				<reportElement x="532" y="0" width="1" height="22" uuid="ddf525b6-86d9-4da7-8877-ef86ac995451"/>
+			</line>
+			<textField>
+				<reportElement x="1" y="2" width="48" height="19" uuid="cc8609eb-6de3-4118-8888-8ead2e0a1773"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{month}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="275" y="1" width="130" height="20" uuid="9c3fb276-8f1f-4a36-ae8f-e3687c7b6dec"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{asm_count}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="406" y="1" width="126" height="20" uuid="a7732a8d-066b-4aae-8664-6e5bf1e30944"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{cas_count}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="224" height="20" uuid="d540af89-7110-467d-aff8-280067b51be1"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agency_name}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

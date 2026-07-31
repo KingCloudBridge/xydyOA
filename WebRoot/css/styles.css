@@ -1,0 +1,170 @@
+body {background: url(images/bg.jpg)}
+
+.loginform_css {
+	background-image: url(images/login_background.jpg) !important;
+}
+
+.x-grid-record-red {
+	background: red;
+}
+
+.x-grid-record-red td.x-grid-cell {
+	background: red;
+}
+
+.module-cell {
+	background: #CDD8DB
+}
+
+.module-cell1 {
+	background: #73A2C4
+}
+
+.module-cell2 {
+	background: #ABAEC0
+}
+
+.fontCss {
+	font-weight:bold;
+	font-size: 15px;
+}
+.aboRhCss{
+   font-size: 25px;
+}
+.sysUser {
+    background-color:#7C9F27;
+	font-size: 18px;
+}
+
+.refresh {
+	background-image: url(./images/ref.png) !important;
+}
+
+.save {
+	background-image: url(./images/sub.png) !important;
+}
+
+.edit {
+	background-image: url(./images/edit.png) !important;
+}
+.submit {background-image: url(./images/submit.png) !important;}
+.check {background-image: url(./images/check.png) !important;}
+.delete {
+	background-image: url(./images/delete.png) !important;
+}
+.add {background-image:url(./images/add.png)!important;}
+.button_sub {background-image:url(./images/sub.png)!important;}
+
+.back {
+	background-image: url(./images/back.png) !important;
+}
+.reset {
+	background-image: url(./images/reset.png) !important;
+}
+
+span.title {
+	font-weight: normal;
+	font-size: 14px;
+	font-family: 黑体;
+	color: #232025;
+}
+
+span.font {
+	font-weight: normal;
+	font-size: 15px;
+	font-family: 楷体;
+	color: #000040;
+}
+
+.module_button_style { color: #0000ff; font-size: x-large; background-image: url(./images/page_refresh.png) !important; }
+.delete_theme{background-image: url(./images/delete_theme.png) !important;}
+.color_theme{background-image: url(./images/color_theme.png) !important;}
+.return_theme{background-image: url(./images/return_theme.png) !important;}
+.system_theme{background-image: url(./images/system_theme.png) !important;}
+.system_audit{background-image: url(./images/audit_theme.png) !important;}
+.xtdh{background-image: url(./images/xtdh.png) !important;}
+.tree_xydy_01{background-image: url(./treeImages/001.png) !important;}
+.tree_xydy_02{background-image: url(./treeImages/002.png) !important;}
+.tree_xydy_03{background-image: url(./treeImages/003.png) !important;}
+.tree_xydy_04{background-image: url(./treeImages/004.png) !important;}
+.tree_xydy_05{background-image: url(./treeImages/005.png) !important;}
+.tree_xydy_06{background-image: url(./treeImages/006.png) !important;}
+.tree_xydy_07{background-image: url(./treeImages/007.png) !important;}
+
+.accept{background-image: url(./images/accept.png) !important;}
+.system_back{background-image: url(./images/system_back.png) !important;}
+.user{background-repeat:no-repeat; background-position:right;background-image: url(./images/user.png)!important;}
+.key{background-repeat:no-repeat; background-position:right;background-image: url(./images/key.png)!important;}
+
+/** 桌面样式 */
+.navView { font: 11px Arial, Helvetica, sans-serif; }
+.navView-thumb-wrap { width: 110px; margin: 12px 8px; text-align: center; display: inline-block; *display:inline; zoom:1; cursor:pointer; }
+.navView-thumb { width: 72px; height: 72px; margin: 6px auto; }
+.navView-module-title { height:20px; width:110px; color:white; margin:0; padding:0; font: 14px/1.5 tahoma,helvetica,clean,sans-serif; text-align:center; }
+.navView-module-title-inner { height:20px; width:auto; max-width:100px; *max-width:90px; margin:0 auto; padding:0; display:inline-block; *display:inline; zoom:1; background:url("images/title_bg.png") no-repeat; text-indent:10px; overflow:hidden; position:relative; vertical-align:middle; }
+.navView-module-title-inner-right { width:10px; height:20px; margin:0; padding:0; display:inline-block; *display:inline; zoom:1; background:url("images/title_bg.png") no-repeat top right; vertical-align:middle; }
+.navView .x-view-over { border:1px solid #dddddd;  background-color: #efefef; /*padding: 4px;*/ }
+.navView .x-item-selected { background: #DFEDFF; /* border: 1px solid #6593cf; padding: 4px;*/ }
+.navView .x-item-selected .navView-thumb {  background:transparent; }
+.navView .x-item-selected .navView-module-title { color:#1A4D8F; }
+
+/** 功能树图标样式 */
+.module_tree_icon {width: 24px; height: 24px}
+
+/** 申请单维护 */
+.preb_submit{cursor:pointer;width:20px;height:20px;margin-right:8px;background:url(./images/sub.png) no-repeat}
+.preb_submit1{width:20px;height:20px;margin-right:8px;background:url(./images/sub_1.png) no-repeat}
+.preb_cancel{cursor:pointer;width:20px;height:20px;margin-right:8px;background:url(./images/arrow_rotate_clockwise.png) no-repeat}
+.preb_cancel1{width:20px;height:20px;margin-right:8px;background:url(./images/arrow_rotate_clockwise_1.png) no-repeat}
+.preb_delete{cursor:pointer;width:20px;height:20px;margin-right:8px;background:url(./images/decline.png) no-repeat}
+.preb_delete1{width:20px;height:20px;margin-right:8px;background:url(./images/decline_1.png) no-repeat}
+.preb_edit{cursor:pointer;width:20px;height:20px;margin-right:8px;background:url(./images/application_edit.png) no-repeat}
+.preb_edit1{width:20px;height:20px;margin-right:8px;background:url(./images/application_edit_1.png) no-repeat}
+.preb_print{cursor:pointer;widht:20px;height:20px;margin-right:12px;background:url(./images/printer.png) no-repeat}
+.preb_print1{widht:20px;height:20px;margin-right:12px;background:url(./images/printer_1.png) no-repeat}
+
+/** 申请单状态 */
+.preb_status{height:20px;margin-left:25px;line-height:20px;float:left}
+.preb_status li{float:left;margin-right:20px;}
+.preb_status span{margin-right:6px;}
+.preb_status > span{padding-left:25px;}
+
+.preb_status_ct{position:relative;}
+.preb_status_new{display:inline-block;width:18px;height:7px;background:url(./images/new.gif);position:absolute;top:-2px;left:8px;}
+.preb_status_cg{padding-right:20px;background:#0000FF}
+.preb_status_jj{padding-right:20px;background:#FF0000}
+.preb_status_dl{padding-right:20px;background:#FF00FF}
+.preb_status_tx{padding-right:20px;background:#FFCC00}
+
+
+/**库存预警*/
+.alarm_status{height:20px;margin-left:20px;line-height:20px;}
+.alarm_status li{float:left;margin-right:15px;}
+.alarm_status span{margin-right:6px;}
+
+.alarm_status_ct{position:relative;}
+.alarm_status_new{display:inline-block;width:18px;height:7px;background:url(./images/new.gif);position:absolute;top:-2px;left:8px;}
+.alarm_status_normal{padding-right:20px;background:#808080}
+.alarm_status_green{padding-right:20px;background:#008000}
+.alarm_status_orange{padding-right:20px;background:#FFCC00}
+.alarm_status_red{padding-right:20px;background:#FF0000}
+
+/**考勤表用图片*/
+.query{background-image: url(./images/query.png) !important;}
+.delete1{background-image: url(./images/delete.jpg) !important;}
+.attach{background-image: url(./images/attach.png) !important;}
+.basket_put{background-image: url(./images/basket_put.png) !important;}
+.basket_remove{background-image: url(./images/basket_remove.png) !important;}
+.cut{background-image: url(./images/cut.png) !important;}
+.copy{background-image: url(./images/page_copy.png) !important;}
+.paste{background-image: url(./images/page_paste.png) !important;}
+.edit{background-image: url(./images/page_edit.png) !important;}
+.rainbow{background-image: url(./images/rainbow.png) !important;}
+}
+
+
+
+
+
+
+

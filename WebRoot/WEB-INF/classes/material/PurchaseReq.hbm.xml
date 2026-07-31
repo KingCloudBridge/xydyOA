@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.PurchaseReq" table="m_purchase_req">
+	
+		<id name="req_id" type="java.lang.Integer">
+			<column name="req_id" />
+			<generator class="native" />
+		</id>
+		
+		<property name="req_no" type="java.lang.String">
+			<column name="req_no" />
+		</property>
+		
+		<property name="req_emp" type="java.lang.String">
+			<column name="req_emp" />
+		</property>
+		
+		<property name="req_emp_name" type="java.lang.String">
+			<column name="req_emp_name" />
+		</property>
+		
+		<property name="req_time" type="java.util.Date">
+			<column name="req_time" />
+		</property>
+		
+		<property name="is_save" type="java.lang.String">
+			<column name="is_save" />
+		</property>
+		
+		<property name="dept_confirm_flag" type="java.lang.String">
+			<column name="dept_confirm_flag" />
+		</property>
+
+		<property name="dept_emp" type="java.lang.String">
+			<column name="dept_emp" />
+		</property>
+		
+		<property name="dept_emp_name" type="java.lang.String">
+			<column name="dept_emp_name" />
+		</property>
+		
+		<property name="dept_time" type="java.util.Date">
+			<column name="dept_time" />
+		</property>
+		
+		<property name="business_confirm_flag" type="java.lang.String">
+			<column name="business_confirm_flag" />
+		</property>
+
+		<property name="business_emp" type="java.lang.String">
+			<column name="business_emp" />
+		</property>
+		
+		<property name="business_emp_name" type="java.lang.String">
+			<column name="business_emp_name" />
+		</property>
+		
+		<property name="business_time" type="java.util.Date">
+			<column name="business_time" />
+		</property>
+		
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+
+
+	</class>
+</hibernate-mapping>

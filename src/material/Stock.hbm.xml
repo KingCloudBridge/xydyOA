@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.Stock" table="m_stock">
+		<id name="s_id" type="java.lang.Integer">
+			<column name="s_id" />
+		</id>
+		<property name="kind" type="java.lang.String">
+			<column name="kind" />
+		</property>
+		<property name="name" type="java.lang.String">
+			<column name="name" />
+		</property>
+		<property name="spec" type="java.lang.String">
+			<column name="spec" />
+		</property>
+		<property name="amount" type="java.lang.Integer">
+			<column name="amount" />
+		</property>
+		<property name="unit" type="java.lang.String">
+			<column name="unit" />
+		</property>
+		<property name="lot_no" type="java.lang.String">
+			<column name="lot_no" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

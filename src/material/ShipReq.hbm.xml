@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.ShipReq" table="m_ship_req">
+		<id name="ship_id" type="java.lang.Integer">
+			<column name="ship_id" />
+			<generator class="native" />
+		</id>
+		<property name="ship_no" type="java.lang.String">
+			<column name="ship_no" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="final_agency" type="java.lang.String">
+			<column name="final_agency" />
+		</property>
+		<property name="address" type="java.lang.String">
+			<column name="address" />
+		</property>
+		<property name="relationship" type="java.lang.String">
+			<column name="relationship" />
+		</property>
+		<property name="tel" type="java.lang.String">
+			<column name="tel" />
+		</property>
+		<property name="ship_emp" type="java.lang.String">
+			<column name="ship_emp" />
+		</property>
+		<property name="ship_emp_name" type="java.lang.String">
+			<column name="ship_emp_name" />
+		</property>
+		<property name="occur_time" type="java.util.Date">
+			<column name="occur_time" />
+		</property>
+		<property name="ship_time" type="java.util.Date">
+			<column name="ship_time" />
+		</property>
+		<property name="is_save" type="java.lang.String">
+			<column name="is_save" />
+		</property>
+		<property name="total_money" type="java.math.BigDecimal">
+			<column name="total_money" />
+		</property>
+		<property name="attachment" type="java.lang.String">
+			<column name="attachment" />
+		</property>
+		<property name="receipt_file" type="java.lang.String">
+			<column name="receipt_file" />
+		</property>
+		<property name="sorder_id" type="java.lang.Integer">
+			<column name="sorder_id" />
+		</property>
+		<property name="feed_back" type="java.lang.String">
+			<column name="feed_back" />
+		</property>
+		<property name="feed_flag" type="java.lang.String">
+			<column name="feed_flag" />
+		</property>
+		<property name="express_flag" type="java.lang.String">
+			<column name="express_flag" />
+		</property>
+		<property name="message_content" type="java.lang.String">
+			<column name="message_content" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

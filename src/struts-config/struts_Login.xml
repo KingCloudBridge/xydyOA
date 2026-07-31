@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<package name="checkLogin" extends="struts-default" namespace="/login">
+		<!-- 用户登录 -->
+		<action name="login" class="loginAction" method="login">
+			<result>/result.jsp</result>
+		</action>
+		
+		<!-- 切换子系统 -->
+		<action name="switchSubSys" class="loginAction" method="switchSubSys">
+			<result>/result.jsp</result>
+		</action>
+		
+		<!-- 退出系统 -->
+		<action name="logout" class="loginAction" method="logout">
+			<result>/result.jsp</result>
+		</action>
+		
+		<!-- 获取登录用户功能树 -->
+		<action name="getModuleTree" class="loginAction" method="getModuleTree">
+			<result>/result.jsp</result>
+		</action>
+		
+		<!-- 获取登录用户的信息 -->
+		<action name="getLoginInfo" class="loginAction" method="getLoginInfo">
+			<result>/result.jsp</result>
+		</action>
+		
+		<!-- 审核人登录 -->
+		<action name="auditLogin" class="loginAction" method="auditLogin">
+			<result>/result.jsp</result>
+		</action>
+		<!-- 授权人登陆 -->
+		<action name="authorizeEmp" class="loginAction" method="authorizeEmp">
+		   <result>/result.jsp</result>
+		</action>
+		<!-- 检测用户是否活动 -->
+		<action name="checkRunning" class="loginAction" method="checkRunning">
+			<result>/result.jsp</result>
+		</action>
+		<!-- 微信小程序 -->
+		<action name="wxLogin" class="loginAction" method="wxLogin">
+			<result>/result.jsp</result>
+		</action>
+	</package>
+</struts>    

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<!--
+		*********************** 药盒调试 *******************************
+	-->
+<struts>
+	<package name="medicine" extends="struts-default" namespace="/medicine">
+		<!-- 获取药盒零件列表(分页) -->
+		<action name="getyhpartinfoAction" class="medicineAction" method="getYhPartInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药盒零件  -->
+		<action name="saveDictyhpartinfoAction" class="medicineAction" method="saveYhPartInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药盒零件  -->
+		<action name="updateDictyhpartinfoAction" class="medicineAction" method="updateYhPartInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒零件  -->
+		<action name="delDictyhpartinfoAction" class="medicineAction" method="delYhPartInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取药品信息列表(分页) -->
+		<action name="getyhdruginfoAction" class="medicineAction" method="getYhDrugInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药品信息  -->
+		<action name="saveyhdruginfoAction" class="medicineAction" method="saveYhDrugInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药品信息  -->
+		<action name="updateyhdruginfoAction" class="medicineAction" method="updateYhDrugInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药品信息  -->
+		<action name="delyhdruginfoAction" class="medicineAction" method="delYhDrugInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+			<!-- 获取药品信息ID -->
+		<action name="queryyhparttypeidAction" class="medicineAction" method="queryYhPartTypeId">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<!-- 获取零件类型字典列表(分页) -->
+		<action name="getyhparttypeAction" class="medicineAction" method="getYhPartType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加零件类型  -->
+		<action name="saveyhparttypeAction" class="medicineAction" method="saveYhPartType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改零件类型  -->
+		<action name="updateyhparttypeAction" class="medicineAction" method="updateYhPartType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除零件类型  -->
+		<action name="delyhparttypeAction" class="medicineAction" method="delYhPartType">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取药品厂家字典列表(分页) -->
+		<action name="getyhmanufactureAction" class="medicineAction" method="getYhManufacture">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药品厂家类型  -->
+		<action name="saveyhmanufactureAction" class="medicineAction" method="saveYhManufacture">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药品厂家类型  -->
+		<action name="updateyhmanufactureAction" class="medicineAction" method="updateYhManufacture">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药品厂家类型  -->
+		<action name="delyhmanufactureAction" class="medicineAction" method="delYhManufacture">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		
+		<!-- 获取药盒医疗机构详细信息列表(分页) -->
+		<action name="getyhhospatfcasinfoAction" class="medicineAction" method="getYhHospAtfCasInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 添加药盒医疗机构详细信息  -->
+		<action name="saveyhhospatfcasinfoAction" class="medicineAction" method="saveYhHospAtfCasInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 修改药盒医疗机构详细信息  -->
+		<action name="updateyhhospatfcasinfoAction" class="medicineAction" method="updateYhHospAtfCasInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 删除药盒医疗机构详细信息  -->
+		<action name="delyhhospatfcasinfoAction" class="medicineAction" method="delYhHospAtfCasInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询药盒医疗机构列表  -->
+		<action name="queryYhHospitalAction" class="medicineAction" method="queryYhHospital">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询药品日志记录列表  -->
+		<action name="getyhdruginfologAction" class="medicineAction" method="getYhDrugInfoLog">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- Bridge begin  -->
+		<action name="outputExcelDrugInfoAction" class="medicineAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">outputExcelDrugInfo</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		<!-- 作废药品  -->
+		<action name="cancelYhDrugInfoAction" class="medicineAction" method="cancelYhDrugInfo">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 获取药品信息列表(分页) -->
+		<action name="getYhDrugInfoAllAction" class="medicineAction" method="getYhDrugInfoAll">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 导入零件入库详情-->
+		<action name="saveDrugExcelAction" class="medicineAction" method="saveDrugExcel">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- Bridge end  -->
+	</package>
+</struts>

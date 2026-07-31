@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="dictinfo">
+	<class name="market.ProjectBid" table="project_bid">
+		<id name="serial_no" type="java.lang.String">
+            <column name="serial_no"/>
+        </id>
+		<property name="bid_emp" type="java.lang.String">
+			<column name="bid_emp"/>
+		</property>
+		<property name="bid_emp_name" type="java.lang.String">
+			<column name="bid_emp_name"/>
+		</property>
+		<property name="area" type="java.lang.String">
+			<column name="area" />
+		</property>
+		<property name="pre_link" type="java.lang.String">
+			<column name="pre_link" />
+		</property>
+		<property name="pro_name" type="java.lang.String">
+			<column name="pro_name" />
+		</property>
+		<property name="agecy" type="java.lang.String">
+			<column name="agecy" />
+		</property>
+		<property name="quantity" type="java.lang.String">
+			<column name="quantity" />
+		</property>
+		<property name="pre_amount" type="java.lang.String">
+			<column name="pre_amount" />
+		</property>
+		<property name="buy_start" type="java.util.Date">
+			<column name="buy_start"/>
+		</property>
+		<property name="buy_end" type="java.util.Date">
+			<column name="buy_end" />
+		</property>
+		<property name="start_time" type="java.util.Date">
+			<column name="start_time" />
+		</property>
+		<property name="param_prefer" type="java.lang.String">
+			<column name="param_prefer"/>
+		</property>
+		<property name="submit_date" type="java.util.Date">
+			<column name="submit_date"/>
+		</property>
+		<property name="hit_link" type="java.lang.String">
+			<column name="hit_link"/>
+		</property>
+		<property name="hit_company" type="java.lang.String">
+			<column name="hit_company"/>
+		</property>
+		<property name="brand" type="java.lang.String">
+			<column name="brand"/>
+		</property>
+		<property name="total_price" type="java.lang.String">
+			<column name="total_price"/>
+		</property>
+		<property name="hit_quantity" type="java.lang.String">
+			<column name="hit_quantity"/>
+		</property>
+		<property name="price" type="java.lang.String">
+			<column name="price"/>
+		</property>
+		<property name="model" type="java.lang.String">
+			<column name="model"/>
+		</property>
+		<property name="explanation" type="java.lang.String">
+			<column name="explanation"/>
+		</property>
+		<property name="discard" type="java.lang.String">
+			<column name="discard"/>
+		</property>
+		<property name="finish_date" type="java.util.Date">
+			<column name="finish_date"/>
+		</property>
+		<property name="hit_notify_attachment" type="binary">
+			<column name="hit_notify_attachment"/>
+		</property>
+		<property name="file_name" type="java.lang.String">
+			<column name="file_name" />
+		</property>
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.InStock" table="m_in_stock">
+		<id name="in_id" type="java.lang.Integer">
+			<column name="in_id" />
+		</id>
+		<property name="in_no" type="java.lang.String">
+			<column name="in_no" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="occur_time" type="java.util.Date">
+			<column name="occur_time" />
+		</property>
+		<property name="is_save" type="java.lang.String">
+			<column name="is_save" />
+		</property>
+		<property name="in_emp" type="java.lang.String">
+			<column name="in_emp" />
+		</property>
+		<property name="in_emp_name" type="java.lang.String">
+			<column name="in_emp_name" />
+		</property>
+		<property name="notify_emp" type="java.lang.String">
+			<column name="notify_emp" />
+		</property>
+		<property name="notify_emp_name" type="java.lang.String">
+			<column name="notify_emp_name" />
+		</property>
+		<property name="stock_admin" type="java.lang.String">
+			<column name="stock_admin" />
+		</property>
+		<property name="stock_admin_name" type="java.lang.String">
+			<column name="stock_admin_name" />
+		</property>
+		<property name="order_id" type="java.lang.Integer">
+			<column name="order_id" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<package name="reportprint" extends="struts-default" namespace="/reportprint">
+		<action name="toPrintAction" class="reportprintAction" method="toPrint">
+			<result name="success">/reportprint.jsp</result>
+		</action>
+		<action name="toExcelAction" class="reportprintAction" method="toExcel">
+			<result name="success">/reportprint.jsp</result>
+		</action>
+		<action name="toExcelAction" class="reportprintAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">toExcel</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+	</package>
+</struts>

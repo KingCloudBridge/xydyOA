@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="product.CPStockVoucherDetail" table="cp_stock_voucher_detail" catalog="dbo">
+        
+        <id name="item_id" type="java.lang.Integer">
+            <column name="item_id" />
+            <generator class="identity" />
+        </id>
+        
+        <property name="voucher_id" type="java.lang.Integer">
+            <column name="voucher_id" />
+        </property>
+        
+        <property name="part_id" type="java.lang.Integer">
+            <column name="part_id" />
+        </property>
+        
+        <property name="part_code" type="java.lang.String">
+            <column name="part_code" length="255" />
+        </property>
+        
+        <property name="part_name" type="java.lang.String">
+            <column name="part_name" length="100" />
+        </property>
+        
+        <property name="part_spec" type="java.lang.String">
+            <column name="part_spec" length="255" />
+        </property>
+        
+        <property name="stock_type" type="java.lang.Integer">
+            <column name="stock_type" />
+        </property>
+        
+        <property name="product_sn" type="java.lang.String">
+            <column name="product_sn" length="100" />
+        </property>
+        
+        <property name="sn_code" type="java.lang.String">
+            <column name="sn_code" length="100" />
+        </property>
+        
+        <property name="unit_price" type="java.math.BigDecimal">
+            <column name="unit_price" precision="12" scale="4" />
+        </property>
+        
+        <property name="unit" type="java.lang.String">
+            <column name="unit" length="20" />
+        </property>
+        
+        <property name="need_qty" type="java.lang.Integer">
+		    <column name="need_qty" />
+		</property>
+        
+        <property name="acct_qty" type="java.math.BigDecimal">
+            <column name="acct_qty" precision="12" scale="2" />
+        </property>
+        
+        <property name="total_price" type="java.math.BigDecimal">
+            <column name="total_price" precision="14" scale="2" />
+        </property>
+        
+        <property name="batch_no" type="java.lang.String">
+            <column name="batch_no" length="50" />
+        </property>
+        
+        <property name="warehouse" type="java.lang.String">
+            <column name="warehouse" length="50" />
+        </property>
+        
+        <property name="supplier_id" type="java.lang.Integer">
+            <column name="supplier_id" />
+        </property>
+        
+        <property name="supplier_name" type="java.lang.String">
+            <column name="supplier_name" length="100" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="255" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

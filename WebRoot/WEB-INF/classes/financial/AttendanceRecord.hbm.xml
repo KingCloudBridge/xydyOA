@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="financial">
+	<class name="financial.AttendanceRecord" table="attendance_record">
+		<id name="id" type="java.lang.Integer">
+			<column name="id" />
+			<generator class="native" />
+		</id>
+		<property name="emp_code" type="java.lang.String">
+			<column name="emp_code" />
+		</property>
+		<property name="late" type="java.lang.Double">
+			<column name="late" />
+		</property>
+		<property name="other" type="java.lang.Double">
+			<column name="other" />
+		</property>
+		<property name="casual" type="java.lang.Double">
+			<column name="casual" />
+		</property>
+		<property name="non_holiday" type="java.lang.Double">
+			<column name="non_holiday" />
+		</property>
+		<property name="year_now" type="java.lang.Double">
+			<column name="year_now" />
+		</property>
+		<property name="year_last" type="java.lang.Double">
+			<column name="year_last" />
+		</property>
+		<property name="year_trip_last" type="java.lang.Double">
+			<column name="year_trip_last" />
+		</property>
+		<property name="trip_day_now" type="java.lang.Double">
+			<column name="trip_day_now" />
+		</property>
+		<property name="day_by_trip" type="java.lang.Double">
+			<column name="day_by_trip" />
+		</property>
+		<property name="rest_day_now" type="java.lang.Double">
+			<column name="rest_day_now" />
+		</property>
+		<property name="new_year" type="java.lang.Double">
+			<column name="new_year" />
+		</property>
+		<property name="spring" type="java.lang.Double">
+			<column name="spring" />
+		</property>
+		<property name="tomb" type="java.lang.Double">
+			<column name="tomb" />
+		</property>
+		<property name="labor" type="java.lang.Double">
+			<column name="labor" />
+		</property>
+		<property name="dragon" type="java.lang.Double">
+			<column name="dragon" />
+		</property>
+		<property name="autumn" type="java.lang.Double">
+			<column name="autumn" />
+		</property>
+		<property name="national_day" type="java.lang.Double">
+			<column name="national_day" />
+		</property>
+		<property name="end_year" type="java.lang.Double">
+			<column name="end_year" />
+		</property>
+		<property name="jan" type="java.lang.Double">
+			<column name="jan" />
+		</property>
+		<property name="feb" type="java.lang.Double">
+			<column name="feb" />
+		</property>
+		<property name="mar" type="java.lang.Double">
+			<column name="mar" />
+		</property>
+		<property name="apr" type="java.lang.Double">
+			<column name="apr" />
+		</property>
+		<property name="may" type="java.lang.Double">
+			<column name="may" />
+		</property>
+		<property name="jun" type="java.lang.Double">
+			<column name="jun" />
+		</property>
+		<property name="jul" type="java.lang.Double">
+			<column name="jul" />
+		</property>
+		<property name="aug" type="java.lang.Double">
+			<column name="aug" />
+		</property>
+		<property name="sep" type="java.lang.Double">
+			<column name="sep" />
+		</property>
+		<property name="oct" type="java.lang.Double">
+			<column name="oct" />
+		</property>
+		<property name="nov" type="java.lang.Double">
+			<column name="nov" />
+		</property>
+		<property name="dec" type="java.lang.Double">
+			<column name="dec" />
+		</property>
+	</class>
+</hibernate-mapping>

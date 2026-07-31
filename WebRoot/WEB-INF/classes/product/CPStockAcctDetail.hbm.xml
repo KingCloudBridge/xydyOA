@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="product.CPStockAcctDetail" table="cp_stock_acct_detail" catalog="dbo">
+        
+        <id name="acct_id" type="java.lang.Integer">
+            <column name="acct_id" />
+            <generator class="identity" />
+        </id>
+        
+        <property name="part_id" type="java.lang.Integer">
+            <column name="part_id" not-null="true" />
+        </property>
+        
+        <property name="acct_type" type="java.lang.String">
+            <column name="acct_type" length="10" not-null="true" />
+        </property>
+        
+        <property name="acct_qty" type="java.math.BigDecimal">
+            <column name="acct_qty" precision="12" scale="2" not-null="true" />
+        </property>
+        
+        <property name="order_no" type="java.lang.String">
+            <column name="order_no" length="50" />
+        </property>
+        
+        <property name="voucher_no" type="java.lang.String">
+            <column name="voucher_no" length="50" />
+        </property>
+        
+        <property name="supplier_id" type="java.lang.Integer">
+            <column name="supplier_id" />
+        </property>
+        
+        <property name="supplier_name" type="java.lang.String">
+            <column name="supplier_name" length="100" />
+        </property>
+        
+        <property name="warehouse" type="java.lang.String">
+            <column name="warehouse" length="50" />
+        </property>
+        
+        <property name="operate_user" type="java.lang.String">
+            <column name="operate_user" length="50" />
+        </property>
+        
+        <property name="operate_time" type="java.util.Date">
+            <column name="operate_time" length="23" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="500" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

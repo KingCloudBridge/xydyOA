@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.PurchaseReqDetail" table="m_purchase_req_detail">
+		<composite-id> 
+            <key-property name="req_id" column="req_id" type="java.lang.Integer"/>
+            <key-property name="s_id" column="s_id" type="java.lang.Integer"/>
+        </composite-id> 
+		<property name="kind" type="java.lang.String">
+			<column name="kind" />
+		</property>
+		<property name="name" type="java.lang.String">
+			<column name="name" />
+		</property>
+		<property name="brand" type="java.lang.String">
+			<column name="brand" />
+		</property>
+		<property name="spec" type="java.lang.String">
+			<column name="spec" />
+		</property>
+		<property name="amount" type="java.lang.Integer">
+			<column name="amount" />
+		</property>
+		<property name="unit" type="java.lang.String">
+			<column name="unit" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code"  />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name"  />
+		</property>
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="080101" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c6b0aed6-18e4-4c32-8a1f-e17a376728b2">
+	<property name="ireport.zoom" value="3.415067276825375"/>
+	<property name="ireport.x" value="2000"/>
+	<property name="ireport.y" value="347"/>
+	<parameter name="reqId" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[select c.agency_name,b.order_date,b.order_no,b.machine_qty,
+case when  b.order_type = '0' then '首批' else '增订' end as order_type,
+f.name as order_emp,
+case when  b.cas_code = 'Z' then '棕色药盒' else '蓝色药盒' end as cas_code,
+g.name as form_emp,b.form_date,
+case when  b.whether_oem = '0' then '否' else '是' end as whether_oem
+,b.drug_sample_date,b.drug_sample,b.plan_ship_date,row_number() over(order by a.vane,a.drug_code) as item_id,e.pharm_code,a.case_qty,
+case when  a.fee_type = '1' then '免费' else '免费' end as fee_type,
+e.drug_goodsname,e.drug_name,e.drug_spec,
+d.name as manufname,e.drug_type,e.drug_type,e.shape_pattern,e.drug_length,e.drug_depth,e.drug_width,
+a.cup,a.vane,a.slidingholder,a.tip,a.partition_plate,a.ppheight,a.rpm
+from yh_cassette_order_detail a left join yh_cassette_order_info b
+on a.req_id=b.req_id
+left join c_agency c
+on b.hosp_code=c.agency_code
+left join yh_druginfo e
+on e.drug_code = a.drug_code
+left join yh_manufacture d
+on d.code=e.manufacture
+left join xt_employee f
+on b.order_emp=f.code
+left join xt_employee g
+on b.form_emp = g.code
+where b.req_id=$P{reqId} order by a.vane,a.drug_code]]>
+	</queryString>
+	<field name="agency_name" class="java.lang.String"/>
+	<field name="order_date" class="java.sql.Timestamp"/>
+	<field name="order_no" class="java.lang.String"/>
+	<field name="machine_qty" class="java.lang.Integer"/>
+	<field name="order_type" class="java.lang.String"/>
+	<field name="order_emp" class="java.lang.String"/>
+	<field name="cas_code" class="java.lang.String"/>
+	<field name="form_emp" class="java.lang.String"/>
+	<field name="form_date" class="java.sql.Timestamp"/>
+	<field name="whether_oem" class="java.lang.String"/>
+	<field name="drug_sample_date" class="java.sql.Timestamp"/>
+	<field name="drug_sample" class="java.lang.Integer"/>
+	<field name="plan_ship_date" class="java.sql.Timestamp"/>
+	<field name="item_id" class="java.lang.Long"/>
+	<field name="pharm_code" class="java.lang.String"/>
+	<field name="case_qty" class="java.lang.Integer"/>
+	<field name="fee_type" class="java.lang.String"/>
+	<field name="drug_goodsname" class="java.lang.String"/>
+	<field name="drug_name" class="java.lang.String"/>
+	<field name="drug_spec" class="java.lang.String"/>
+	<field name="manufname" class="java.lang.String"/>
+	<field name="drug_type" class="java.lang.String"/>
+	<field name="shape_pattern" class="java.lang.String"/>
+	<field name="drug_length" class="java.math.BigDecimal"/>
+	<field name="drug_depth" class="java.math.BigDecimal"/>
+	<field name="drug_width" class="java.math.BigDecimal"/>
+	<field name="cup" class="java.lang.String"/>
+	<field name="vane" class="java.lang.String"/>
+	<field name="slidingholder" class="java.lang.Integer"/>
+	<field name="tip" class="java.lang.Integer"/>
+	<field name="partition_plate" class="java.lang.String"/>
+	<field name="ppheight" class="java.math.BigDecimal"/>
+	<field name="rpm" class="java.lang.String"/>
+	<variable name="item_id_1" class="java.lang.Integer" resetType="Column" calculation="Sum">
+		<variableExpression><![CDATA[$F{item_id}]]></variableExpression>
+	</variable>
+	<variable name="item_id_2" class="java.lang.Integer" resetType="Column" calculation="Sum">
+		<variableExpression><![CDATA[$F{item_id}]]></variableExpression>
+	</variable>
+	<variable name="item_id_3" class="java.lang.Integer" resetType="Column" calculation="Count">
+		<variableExpression><![CDATA[$F{item_id}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="116" splitType="Stretch">
+			<staticText>
+				<reportElement x="229" y="47" width="255" height="29" uuid="659f2b2d-410f-4787-a060-57a7018303a8"/>
+				<textElement textAlignment="Center">
+					<font size="20" isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[分包机药盒购销合同]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="496" y="76" width="166" height="14" uuid="509e96d4-e6fb-4d4d-92a8-05f8c341b2dd"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[签约时间：2020.9.3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="496" y="62" width="209" height="14" uuid="db5e0c2d-92a3-4ff4-a954-7d8f9fe1b4b9"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[合同编号：XYDY-YH-2020090301]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="60" width="209" height="14" uuid="f1202efb-6609-4716-8046-f13f71f02882"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[供方：协宇东盈医疗科技（北京）有限公司]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="100" width="231" height="14" uuid="f09f72fc-3150-42bb-815b-6135a90e398b"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[1． 产品名称、型号、数量、价款（人民币：元）]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="76" width="209" height="14" uuid="807450f6-3b80-4349-8091-e8071d485991"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[需方：]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="14" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="1" width="129" height="12" uuid="c6c4f948-ddd6-437b-96f4-64026106b585"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[产品名称]]></text>
+			</staticText>
+			<line>
+				<reportElement x="99" y="0" width="1" height="12" uuid="aeda8379-6b77-4dc9-b516-d05444810d1f"/>
+			</line>
+			<staticText>
+				<reportElement x="378" y="1" width="131" height="12" uuid="f9e26019-311c-4679-a437-aa8b17bdf256"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[数量(个)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="545" y="1" width="117" height="12" uuid="e3f267b5-03f3-4179-854a-59f10475c35c"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[单价(元)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="663" y="1" width="137" height="12" uuid="7cc66c59-2bb1-4c98-b82a-1a20c0340743"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[总价(元)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="1" width="98" height="12" uuid="4e831924-1e12-48c1-8224-2859cfd041fd"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[序号]]></text>
+			</staticText>
+			<line>
+				<reportElement x="361" y="1" width="1" height="12" uuid="90bbec89-af6e-4dde-966a-0a79e798d304"/>
+			</line>
+			<line>
+				<reportElement x="526" y="1" width="1" height="12" uuid="16b81a7e-1061-4dc3-8419-a25a7f9d3bbd"/>
+			</line>
+			<line>
+				<reportElement x="662" y="1" width="1" height="12" uuid="655aad95-70ae-4fe2-85d2-45d60558577c"/>
+			</line>
+			<line>
+				<reportElement x="800" y="0" width="1" height="13" uuid="23d15b6f-d6de-4a1e-a04b-01c611966859"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="12" uuid="6a8a7883-9e7c-4ec9-9589-b4a13a8b0f19"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="800" height="1" uuid="e099ed54-c29b-44ed-8f21-fa3f17a54a58"/>
+			</line>
+			<line>
+				<reportElement x="1" y="12" width="800" height="1" uuid="756e388e-63e8-4d9f-a75b-5379f1b647c0"/>
+			</line>
+			<line>
+				<reportElement x="229" y="0" width="1" height="12" uuid="a98fe2e9-46c5-4056-bbdc-595cbd59cf48"/>
+			</line>
+			<staticText>
+				<reportElement x="232" y="0" width="129" height="12" uuid="3581119f-f120-42c4-bf50-52f8171a649d"/>
+				<textElement textAlignment="Center">
+					<font size="8" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[产品型号]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="537" y="10" width="135" height="14" uuid="b54eda9f-e027-455e-98c7-2ef176aa68b8"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16">
+			<textField>
+				<reportElement x="1" y="1" width="98" height="14" uuid="c51313f3-dd3d-4ccb-95ea-af50584ed172"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="100" y="1" width="129" height="14" uuid="01dfd200-3e80-40c4-8bcb-8d6954e4e314"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="230" y="1" width="131" height="14" uuid="25682abd-e186-4f2f-b862-698730d75ea6"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="361" y="0" width="165" height="14" uuid="14e83a3f-247e-48b4-9a99-481a5a24d551"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="527" y="0" width="135" height="14" uuid="f4df8c00-bd06-4207-8a96-71cedd1ccd6b"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="662" y="1" width="138" height="14" uuid="a8cf60e7-7e3c-4b11-880e-2817b12db66c"/>
+				<textFieldExpression><![CDATA[$F{field}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="425" splitType="Stretch">
+			<staticText>
+				<reportElement x="13" y="91" width="697" height="181" uuid="b8943d39-e695-4c48-9da6-122b233ca1f6"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[2．产品运输与交付
+（1）供方负责于本合同签订并收到需方的全款和药样后 7 个工作日内，将产品运输至需方指定地点交付。运费由供方承担。
+（2）产品运至上述交货地点后，需方可对产品进行有关型号规格、数量、外观状况的初步验收。如产品的型号规格、数量与合同约定不符，或存在外观质量瑕疵，供方应按照需方要求立即更换或补足。
+4．售后服务
+    自产品交付日起厂家对于产品的质保期为一个月（人为损坏不在维保范围之内），提供免费维修服务。
+5．价款支付
+需方在收到本合同后5日内将全部货款付给供方，供方将给需方开具等额的增值税专用发票。
+6. 争议解决
+有关本合同任何争议，如果合同双方协商不成，应提交供方所在地人民法院解决。
+7．其他
+   本协议一式两份，供需双方各执一份，具有同等法律效力。]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="64" width="697" height="27" uuid="b9955540-5cc7-478d-8d63-7b72281a6ade"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[最终用户：天津市第四中心医院]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="10" width="697" height="27" uuid="9d5aba5f-fd17-449c-ba31-e319af402dab"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[合同总价款：（大写）贰仟捌佰元整]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="37" width="697" height="27" uuid="543559c1-5057-4302-9670-f89e26d1fe00"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[注：以上合同总价款，包含增值税。]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="382" width="360" height="27" uuid="fc9980d3-453c-4a9e-9c98-0c6c2ba58280"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[纳税人识别号：]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="272" width="360" height="110" uuid="a895bc64-bd9d-4c9e-9c65-d58aa1e59f66"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[单位名称（章）
+法定代表人或委托人：
+地址：
+
+电话：
+传真：
+开户银行：
+银行帐号：]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="382" width="337" height="27" uuid="124b5a43-1193-4c3e-81b4-d04e04d76a53"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[纳税人识别号：91110105789082709T]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="272" width="337" height="110" uuid="86be2cd0-8e17-4774-a709-c5c2c3aca89f"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[单位名称（章）
+法定代表人或委托人：
+地址：北京市朝阳区建国路88号SOHO现代城B座1809室
+电话：010-59003612/13/14
+传真：010-59003615
+开户银行：中国工商银行北京商务中心区支行现代城分理处
+银行帐号：0200 2281 0920 0020 560]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+</jasperReport>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="product.CPDeviceOrder" table="cp_device_order" catalog="dbo">
+        
+        <id name="order_id" type="java.lang.Integer">
+            <column name="order_id" />
+            <generator class="identity" />
+        </id>
+        
+        <property name="order_no" type="java.lang.String">
+            <column name="order_no" length="50" not-null="true" />
+        </property>
+        
+        <property name="product_code" type="java.lang.String">
+            <column name="product_code" length="50" not-null="true" />
+        </property>
+        
+        <property name="product_name" type="java.lang.String">
+            <column name="product_name" length="100" />
+        </property>
+        
+        <property name="product_spec" type="java.lang.String">
+            <column name="product_spec" length="100" />
+        </property>
+        
+        <property name="device_sn" type="java.lang.String">
+            <column name="device_sn" length="100" />
+        </property>
+        
+        <property name="order_qty" type="java.lang.Integer">
+            <column name="order_qty" />
+        </property>
+        
+        <property name="project_name" type="java.lang.String">
+            <column name="project_name" length="100" />
+        </property>
+        
+        <property name="dept_name" type="java.lang.String">
+            <column name="dept_name" length="50" />
+        </property>
+        
+        <property name="receiver" type="java.lang.String">
+            <column name="receiver" length="50" />
+        </property>
+        
+        <property name="receiver_time" type="java.util.Date">
+            <column name="receiver_time" length="23" />
+        </property>
+        
+        <property name="order_type" type="java.lang.String">
+            <column name="order_type" length="20" />
+        </property>
+        
+        <property name="opt_emp" type="java.lang.String">
+            <column name="opt_emp" length="50" />
+        </property>
+        
+        <property name="confirm_emp" type="java.lang.String">
+            <column name="confirm_emp" length="50" />
+        </property>
+        
+        <property name="confirm_date" type="java.util.Date">
+            <column name="confirm_date" length="23" />
+        </property>
+        
+        <property name="confirm_flag" type="java.lang.String">
+            <column name="confirm_flag" length="1" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="500" />
+        </property>
+        
+        <property name="create_time" type="java.util.Date">
+            <column name="create_time" length="23" />
+        </property>
+        
+        <property name="update_time" type="java.util.Date">
+            <column name="update_time" length="23" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

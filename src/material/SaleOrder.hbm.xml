@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.SaleOrder" table="m_sale_order">
+		<id name="sorder_id" type="java.lang.Integer">
+			<column name="sorder_id" />
+			<generator class="native" />
+		</id>
+		<property name="sorder_no" type="java.lang.String">
+			<column name="sorder_no" />
+		</property>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="final_agency" type="java.lang.String">
+			<column name="final_agency" />
+		</property>
+		<property name="address" type="java.lang.String">
+			<column name="address" />
+		</property>
+		<property name="relationship" type="java.lang.String">
+			<column name="relationship" />
+		</property>
+		<property name="tel" type="java.lang.String">
+			<column name="tel" />
+		</property>
+		<property name="order_emp" type="java.lang.String">
+			<column name="order_emp" />
+		</property>
+		<property name="order_emp_name" type="java.lang.String">
+			<column name="order_emp_name" />
+		</property>
+		<property name="order_time" type="java.util.Date">
+			<column name="order_time" />
+		</property>
+		<property name="is_save" type="java.lang.String">
+			<column name="is_save" />
+		</property>
+		<property name="finish_flag" type="java.lang.String">
+			<column name="finish_flag" />
+		</property>
+		<property name="total_money" type="java.math.BigDecimal">
+			<column name="total_money" />
+		</property>
+		<property name="remain_money" type="java.math.BigDecimal">
+			<column name="remain_money" />
+		</property>
+		<property name="remit_id" type="java.lang.Integer">
+			<column name="remit_id" />
+		</property>
+		<property name="remit_money" type="java.math.BigDecimal">
+			<column name="remit_money" />
+		</property>
+		<property name="un_remit_money" type="java.math.BigDecimal">
+			<column name="un_remit_money" />
+		</property>
+		<property name="remit_memo" type="java.lang.String">
+			<column name="remit_memo" />
+		</property>
+		<property name="bill_type" type="java.lang.String">
+			<column name="bill_type" />
+		</property>
+		<property name="bill_type_name" type="java.lang.String">
+			<column name="bill_type_name" />
+		</property>
+		<property name="invoice_status" type="java.lang.String">
+			<column name="invoice_status" />
+		</property>
+		<property name="invoice_name" type="java.lang.String">
+			<column name="invoice_name" />
+		</property>
+		<property name="invoice_info" type="java.lang.String">
+			<column name="invoice_info" />
+		</property>
+		<property name="invoice_money" type="java.math.BigDecimal">
+			<column name="invoice_money" />
+		</property>
+		<property name="content_detail" type="java.lang.String">
+			<column name="content_detail" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="product">
+
+    <class name="CPPartSupplier" table="zd_cp_part_supplier">
+        <!-- 主键：ps_id 自增主键 -->
+        <id name="ps_id" column="ps_id" type="java.lang.Integer">
+            <generator class="native" />
+        </id>
+
+        <!-- 零件ID -->
+        <property name="part_id" column="part_id" type="java.lang.Integer" not-null="true"/>
+
+        <!-- 供应商ID（本表真实字段，只存ID） -->
+        <property name="supplier_id" column="supplier_id" type="java.lang.Integer" not-null="true"/>
+
+        <!-- ===== 删除下面两行 supplier_code、supplier_name 映射 ===== -->
+        <!-- 采购单价 -->
+        <property name="purchase_price" column="purchase_price" type="java.lang.Double"/>
+
+        <!-- 采购链接 -->
+        <property name="purchase_link" column="purchase_link" type="java.lang.String"/>
+
+        <!-- 供应类型 -->
+        <property name="supply_type" column="supply_type" type="java.lang.Integer"/>
+
+        <!-- 是否默认供应商 -->
+        <property name="is_default" column="is_default" type="java.lang.Integer"/>
+
+        <!-- 状态 -->
+        <property name="status" column="status" type="java.lang.Integer"/>
+
+        <!-- 创建时间 -->
+        <property name="create_time" column="create_time" type="java.util.Date"/>
+
+        <!-- 备注 -->
+        <property name="remark" column="remark" type="java.lang.String"/>
+
+    </class>
+
+</hibernate-mapping>

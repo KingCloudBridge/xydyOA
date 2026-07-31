@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<!--系统各个功能块参数配置  -->
+	<package name="systemParams" extends="struts-default"
+		namespace="/sysParams">
+		<action name="getSysParamsAction" class="sysParamsAction"
+			method="getSysParams">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateParamsRunFlagAction" class="sysParamsAction"
+			method="updateParamsRunFlag">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getParamsRunFlagAction" class="sysParamsAction"
+			method="getParamsRunFlag">
+			<result name="success">/result.jsp</result>
+		</action>
+
+	</package>
+</struts>    

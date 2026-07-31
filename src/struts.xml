@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<constant name="devMode" value="true"></constant>
+	<constant name="struts.multipart.maxSize" value="20971520"/> 
+	<constant name="struts.configuration.xml.reload" value="true"></constant>
+	<!-- 引入struts 配置文件 -->
+	<include file="./struts-config/struts_Dict.xml" />
+	<include file="./struts-config/struts_Login.xml" />
+	<include file="./struts-config/struts_Misc.xml" />
+	<include file="./struts-config/struts_Util.xml" />
+	<include file="./struts-config/struts_User.xml" />
+    <include file="./struts-config/struts_SysParams.xml" />
+    <include file="./struts-config/struts_Market.xml" />
+    <include file="./struts-config/struts_Message.xml" />
+    <include file="./struts-config/struts_Financial.xml" />
+    <include file="./struts-config/struts_Medicine.xml" />
+    <include file="./struts-config/struts_Cassette.xml" />
+    <include file="./struts-config/struts_ReportPrint.xml" />
+    <include file="./struts-config/struts_Material.xml" />
+   	<include file="./struts-config/struts_Product.xml" />    
+</struts>

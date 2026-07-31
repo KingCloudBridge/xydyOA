@@ -1,0 +1,13 @@
+Ext.define('XYDYOA.store.YhCassetteVoucherDetailFree',{
+	extend: 'Ext.data.Store',
+	model: 'XYDYOA.model.YhCassetteVoucherDetailFree',
+	autoLoad: true,
+	pageSize: XYDYOA.tinyCfg.pageSize,
+	proxy: {
+		type: 'ajax',
+		url: 'cassette/getYhCassetteVoucherDetailOutFreeListAction.action',
+		method: 'POST',
+		params: {start: 0,limit: XYDYOA.tinyCfg.pageSize},
+		reader: {type: 'array',root: 'result',totalProperty: 'totalProperty'}
+	}
+})

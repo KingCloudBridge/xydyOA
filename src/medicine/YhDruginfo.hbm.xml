@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+<hibernate-mapping package="medicine">
+	<class name="medicine.YhDruginfo" table="yh_druginfo">
+        <id name="drug_code" type="java.lang.String">
+            <column name="drug_code" />
+        </id>
+        <property name="source_hosp" type="java.lang.String">
+			<column name="source_hosp" />
+		</property>
+		<property name="drug_name" type="java.lang.String">
+			<column name="drug_name" />
+		</property>
+		<property name="drug_ename" type="java.lang.String">
+			<column name="drug_ename" />
+		</property>
+		<property name="pharm_code" type="java.lang.String">
+			<column name="pharm_code" />
+		</property>
+		<property name="drug_goodsname" type="java.lang.String">
+			<column name="drug_goodsname" />
+		</property>
+		
+		<property name="drug_spec" type="java.lang.String">
+			<column name="drug_spec" />
+		</property>
+		<property name="manufacture" type="java.lang.String">
+			<column name="manufacture" />
+		</property>
+		<property name="drug_type" type="java.lang.String">
+			<column name="drug_type" />
+		</property>
+		
+		<property name="shape_pattern" type="java.lang.String">
+			<column name="shape_pattern" />
+		</property>
+		<property name="drug_length" type="java.lang.Double">
+			<column name="drug_length" />
+		</property>
+		<property name="drug_depth" type="java.lang.Double">
+			<column name="drug_depth" />
+		</property>
+		
+		<property name="drug_width" type="java.lang.Double">
+			<column name="drug_width" />
+		</property>
+		<property name="cup" type="java.lang.String">
+			<column name="cup" />
+		</property>
+		<property name="vane" type="java.lang.String">
+			<column name="vane" />
+		</property>
+		
+		<property name="slidingholder" type="java.lang.Integer">
+			<column name="slidingholder" />
+		</property>
+		<property name="tip" type="java.lang.Integer">
+			<column name="tip" />
+		</property>
+		<property name="partition_plate" type="java.lang.String">
+			<column name="partition_plate" />
+		</property>
+		
+		<property name="ppheight" type="java.lang.Double">
+			<column name="ppheight" />
+		</property>
+		<property name="rpm" type="java.lang.String">
+			<column name="rpm" />
+		</property>
+		<property name="wet_flag" type="java.lang.String">
+			<column name="wet_flag" />
+		</property>
+		
+		<property name="olddb_vane" type="java.lang.String">
+			<column name="olddb_vane" />
+		</property>
+		<property name="tag_color" type="java.lang.String">
+			<column name="tag_color" />
+		</property>
+		<property name="soft_capsule" type="java.lang.String">
+			<column name="soft_capsule" />
+		</property>
+		<property name="gue_flag" type="java.lang.String">
+			<column name="gue_flag" />
+		</property>
+		
+		<property name="remark1" type="java.lang.String">
+			<column name="remark1" />
+		</property>
+		<property name="remark2" type="java.lang.String">
+			<column name="remark2" />
+		</property>
+		<property name="reg_date" type="java.util.Date">
+			<column name="reg_date" />
+		</property>
+		<property name="py_code" type="java.lang.String">
+			<column name="py_code" />
+		</property>
+		<property name="open_flag" type="java.lang.String">
+			<column name="open_flag" />
+		</property>
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,1 @@
+{"result":[{"code":"20","name":"零件装配出库","py_code":""},{"code":"21","name":"零件报残出库","py_code":""}]}

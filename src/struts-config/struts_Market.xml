@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+	<package name="market" extends="struts-default" namespace="/market">
+		<action name="getDeptEmployeeListAction" class="marketAction" method="getDeptEmployeeList">
+			<result name="success">/result.jsp</result>
+		</action>
+	<!-- 标书编写 / 项目进度明细(附件、费用)  Pumbaa -->
+		<action name="getProjectBidPageAction" class="marketAction" method="getProjectBidPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveProjectBidAction" class="marketAction" method="saveProjectBid">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateProjectBidAction" class="marketAction" method="updateProjectBid">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delProjectBidAction" class="marketAction" method="delProjectBid">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="downloadProjectBidAttachmentAction" class="marketAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">downloadProjectBidAttachment</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<action name="getProjectRecordPageAction" class="marketAction" method="getProjectRecordPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveProjectRecordAction" class="marketAction" method="saveProjectRecord">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="updateProjectRecordAction" class="marketAction" method="updateProjectRecord">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delProjectRecordAction" class="marketAction" method="delProjectRecord">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="sendRecordMessageAction" class="marketAction" method="sendRecordMessage">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="getProjectRecordAttachmentListAction" class="marketAction" method="getProjectRecordAttachmentList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveProjectRecordAttachmentAction" class="marketAction" method="saveProjectRecordAttachment">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delProjectRecordAttachmentAction" class="marketAction" method="delProjectRecordAttachment">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="downloadProjectRecordAttachmentAction" class="marketAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">downloadProjectRecordAttachment</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<action name="getProjectRecordChargeListAction" class="marketAction" method="getProjectRecordChargeList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveProjectRecordChargeAction" class="marketAction" method="saveProjectRecordCharge">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delProjectRecordChargeAction" class="marketAction" method="delProjectRecordCharge">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- Pumbaa END -->
+		
+		
+		<!-- 代理商授权  Bridge-->
+		<!--获取代理授权信息+条件-->
+		<action name="getAgencyAuthAction" class="marketAction" method="getAgencyAuthInfo">
+			<result name="success">/result.jsp</result>
+		</action>		
+		<!-- 保存代理授权信息 -->
+		<action name="saveAgencyAuthAction" class="marketAction" method="saveAgencyAuth">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 更新代理授权信息 -->
+		<action name="updateAgencyAuthAction" class="marketAction" method="updateAgencyAuth">
+			<result name="success">/result.jsp</result>
+		</action>		
+		<!--查询图片-->
+		<action name="downloadAgencyAuthImgAction" class="marketAction" method="downloadAgencyAuthImg">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--<action name="downloadContractImg" class="zdAction" method="downloadContractImg">
+			<result name="success">/result.jsp</result>
+		</action>-->
+		<!--删除临时图片-->
+		<action name="deleteTempImgAction" class="marketAction" method="deleteTempImg">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!--删除代理商授权-->
+		<action name="delAgencyAuthAction" class="marketAction" method="delAgencyAuth">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="checkProjectnameAction" class="marketAction" method="checkProjectname">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 代理商授权  Bridge  END-->
+	</package>
+</struts>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd" >
+<hibernate-mapping package="medicine">
+	<class name="medicine.YhPartinfo" table="yh_partinfo">
+		<id name="part_code" type="java.lang.String">
+			<column name="part_code" />
+		</id>
+		<property name="part_name" type="java.lang.String">
+			<column name="part_name" />
+		</property>
+		<property name="part_type" type="java.lang.String">
+			<column name="part_type" />
+		</property>
+		<property name="part_spec" type="java.lang.String">
+			<column name="part_spec" />
+		</property>
+		<property name="remark" type="java.lang.String">
+			<column name="remark" />
+		</property>
+	</class>
+</hibernate-mapping>

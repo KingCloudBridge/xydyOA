@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="product">
+    <class name="CPPurchaseApply" table="cp_purchase_apply">
+        <!-- 自增主键 -->
+        <id name="apply_id" column="apply_id" type="java.lang.Integer">
+            <generator class="identity"/>
+        </id>
+
+        <property name="apply_no" column="apply_no" not-null="true"/>
+        <property name="project_name" column="project_name"/>
+        <property name="project_model" type="java.lang.String">
+		    <column name="project_model" length="100" />
+		</property>
+		<property name="project_qty" type="java.lang.Integer">
+		    <column name="project_qty" />
+		</property>
+        <property name="contract_type" column="contract_type"/>
+        <property name="pay_type" column="pay_type"/>
+        <property name="apply_emp_id" column="apply_emp_id"/>
+        <property name="apply_emp_name" column="apply_emp_name" not-null="true"/>
+        <property name="apply_date" column="apply_date"/>
+        <property name="approve_emp_id" column="approve_emp_id"/>
+        <property name="approve_emp_name" column="approve_emp_name"/>
+        <property name="approve_time" column="approve_time"/>
+        <property name="pay_emp_id" column="pay_emp_id"/>
+        <property name="pay_emp_name" column="pay_emp_name"/>
+        <property name="pay_time" column="pay_time" />
+        <property name="apply_status" column="apply_status"/>
+        <property name="attachment_url" column="attachment_url"/>
+        <property name="remark" column="remark"/>
+        <property name="create_time" column="create_time" type="java.util.Date"/>
+        <property name="update_time" column="update_time" type="java.util.Date"/>
+    </class>
+</hibernate-mapping>

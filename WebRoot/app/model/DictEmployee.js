@@ -1,0 +1,23 @@
+Ext.define('XYDYOA.model.DictEmployee', {
+	extend : "Ext.data.Model",
+	fields : [ 'code', 'name', 'py_code', 'deleted_flag', 'attendance_flag',
+			'region', 'gender', 'position', 'report_to', 'entry_date',
+			'dept_code', 'id_card_no', 'month_of_birth',
+			'trial_expiration_date', 'census_register',
+			'social_insurance_location', 'highest_education_degree','audit_level',
+			'certificate_gained', 'contact_mobile_phone', 'contact_weichat_no',
+			'contact_email', 'contract_copies',
+			'contract_has_confidentiality_agreement', 'contract_type',
+			'contract_expiration_date', 'contract_no1', 'contract_no2',
+			'contract_no3', 'entryinfo_has_personal_infomation',
+			'entryinfo_has_photo', 'entryinfo_has_residence_booklet',
+			'entryinfo_has_id_card', 'entryinfo_has_graduation_certificate',
+			'entryinfo_has_employee_booklet',
+			'entryinfo_has_dimission_certificate',
+			'entryinfo_has_trainee_agreement', 'notebook_receive_date',
+			'notebook_brand', 'notebook_model', 'asset_desktop_computer',
+			'asset_notebook', 'asset_mobile_network_card', 'asset_mobile_hdd',
+			'asset_mobile_phone', 'asset_business_card',
+			'asset_social_insurance_and_accumulation_fund_info',
+			'report_to_ref', 'dept_code_ref' ]
+});

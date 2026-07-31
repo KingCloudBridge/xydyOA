@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.ShipPdf" table="m_ship_pdf">
+		<composite-id> 
+            <key-property name="ship_id" column="ship_id" type="java.lang.Integer"/>
+            <key-property name="serial_no" column="serial_no" type="java.lang.Integer"/>
+        </composite-id> 
+		<property name="file_name" type="java.lang.String">
+			<column name="file_name" />
+		</property>
+	</class>
+</hibernate-mapping>

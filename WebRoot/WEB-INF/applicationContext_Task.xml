@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:p="http://www.springframework.org/schema/p" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+      http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+      http://www.springframework.org/schema/tx
+      http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+      http://www.springframework.org/schema/aop
+      http://www.springframework.org/schema/aop/spring-aop-3.0.xsd
+      http://www.springframework.org/schema/task
+      http://www.springframework.org/schema/task/spring-task-3.0.xsd">
+	<bean id="dictTask" class="task.DictTask">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+		<property name="configFile" value="lisScheduledTasks.xml"></property>
+	</bean>
+	<!-- 字典任务组1 -->
+	<bean id="dictTask1" class="task.DictTask">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+		<property name="configFile" value="lisScheduledTasks.xml"></property>
+		<property name="group" value="group1"></property>
+	</bean>
+	<!-- 字典任务组2 -->
+	<bean id="dictTask2" class="task.DictTask">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+		<property name="configFile" value="lisScheduledTasks.xml"></property>
+		<property name="group" value="group2"></property>
+	</bean>
+	<!-- 月通知-->
+	<bean id="byEmailDao" class="dao.ByEmailDaoImp">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+	</bean>
+	<!-- 周通知 -->
+	<bean id="byEmailWeekDao" class="dao.ByEmailWeekDaoImp">
+		<property name="hibernateTemplate" ref="hibernateTemplate"></property>
+	</bean>
+	<task:scheduler id="dictTaskPool" pool-size="2" />
+	<task:scheduled-tasks scheduler="dictTaskPool">
+		<task:scheduled ref="dictTask1" method="doTask" cron="0 0 0/23 * *  ?" />
+		<task:scheduled ref="dictTask2" method="doTask" cron="0 0 0/23 * * ?" />
+		<!--<task:scheduled ref="byEmailWeekDao" method="execute" cron="0 0/1 * * * ? " />
+		<task:scheduled ref="byEmailDao" method="execute" cron="0 0/1 * * * ? " />
+		
+	--></task:scheduled-tasks>
+</beans>

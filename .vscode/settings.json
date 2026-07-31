@@ -1,0 +1,10 @@
+{
+    "cline.apiProvider": "openai-compatible",
+    "cline.apiKey": "sk-ws-H.EIYLDDP.ry0N.MEQCIGVX8nWJ-xjTZ6QmaZoqXwNOGqeEFfrDDUkO6n_9OCqNAiBbrGXKDU8RT6UUINWh4YbZbFXEN_XWQ2p2nDXtPEOZHw",
+    "cline.baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "cline.model": "qwen3.6‑plus",
+    "cline.enableCheckpoints": false,
+    "cline.autoScanWorkspace": false,
+    "cline.maxWorkspaceFiles": 200,
+    "cline.customSystemPrompt": "你是资深Java + ExtJS开发工程师，全部回答中文；修改代码只输出改动片段；先定位根因再给方案，不要废话。"
+}

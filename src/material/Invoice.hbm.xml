@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="material">
+	<class name="material.Invoice" table="m_invoice">
+		<composite-id> 
+            <key-property name="sorder_id" column="sorder_id" type="java.lang.Integer"/>
+            <key-property name="invoice_no" column="invoice_no" type="java.lang.String"/>
+        </composite-id>
+		<property name="agency_code" type="java.lang.String">
+			<column name="agency_code" />
+		</property>
+		<property name="agency_name" type="java.lang.String">
+			<column name="agency_name" />
+		</property>
+		<property name="invoice_emp" type="java.lang.String">
+			<column name="invoice_emp" />
+		</property>
+		<property name="invoice_emp_name" type="java.lang.String">
+			<column name="invoice_emp_name" />
+		</property>
+		<property name="invoice_time" type="java.util.Date">
+			<column name="invoice_time" />
+		</property>
+		<property name="occur_time" type="java.util.Date">
+			<column name="occur_time" />
+		</property>
+		<property name="money" type="java.lang.Double">
+			<column name="money" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

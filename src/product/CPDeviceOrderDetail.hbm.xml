@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="product.CPDeviceOrderDetail" table="cp_device_order_detail" catalog="dbo">
+        
+        <id name="item_id" type="java.lang.Integer">
+            <column name="item_id" />
+            <generator class="identity" />
+        </id>
+        
+        <property name="order_id" type="java.lang.Integer">
+            <column name="order_id" not-null="true" />
+        </property>
+        
+        <property name="part_id" type="java.lang.Integer">
+            <column name="part_id" />
+        </property>
+        
+        <property name="part_code" type="java.lang.String">
+            <column name="part_code" length="50" />
+        </property>
+        
+        <property name="part_name" type="java.lang.String">
+            <column name="part_name" length="100" />
+        </property>
+        
+        <property name="part_spec" type="java.lang.String">
+            <column name="part_spec" length="100" />
+        </property>
+        
+        <property name="unit" type="java.lang.String">
+            <column name="unit" length="20" />
+        </property>
+        
+        <property name="out_qty" type="java.lang.Integer">
+            <column name="out_qty" />
+        </property>
+        
+        <property name="remark" type="java.lang.String">
+            <column name="remark" length="500" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

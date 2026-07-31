@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<!--
+		*********************** 财务行政 *******************************
+	-->
+<struts>
+	<package name="financial" extends="struts-default" namespace="/financial">
+		<!-- 订单明细导出Excel -->
+		<action name="excelTicketAction" class="financialAction">
+			<result name="success" type="stream">
+				<param name="contentType">text/plain</param>
+				<param name="contentDisposition">attachment;fileName="${code}"</param>
+				<param name="inputName">exportExcelTicket</param>
+				<param name="bufferSize">1024</param>
+			</result>
+		</action>
+		
+		<action name="getTicketAction" class="financialAction" method="getTicketList">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="getAttAction" class="financialAction" method="getAttendance">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="getRemitAcctAction" class="financialAction" method="getRemitAcct">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="saveRemitAndSale" class="financialAction" method="saveRemitAndSale">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getRemitClaimAction" class="financialAction" method="getRemitClaim">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="importAttAction" class="financialAction" method="importData">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="importRemitAction" class="financialAction" method="importRemitData">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="saveDetailAction" class="financialAction" method="saveDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="saveClaimAction" class="financialAction" method="saveClaim">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="cancleClaimAction" class="financialAction" method="cancleClaim">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="updateDetailAction" class="financialAction" method="updateDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		
+		<action name="delDetailAction" class="financialAction" method="delDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="deleteRemitAcctAction" class="financialAction" method="deleteRemitAcct">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getDetailAction" class="financialAction" method="getDetail">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 满意度调查  -->
+		<action name="statisMessageSaveAction" class="statisMessageAction" method="save">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getStatisMessageAction" class="statisMessageAction" method="getStatisMessage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询代理商耗材详细信息 -->
+		<action name="rptMSByClientRptAction" class="financialAction" method="rptMSByClientRpt">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询代理商耗材详细信息 -->
+		<action name="getBookHotelListAction" class="financialAction"
+			method="getBookHotelList">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 查询代理商耗材详细信息 -->
+		<action name="saveBookHotelCheckAction" class="financialAction"
+			method="saveBookHotelCheck">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 作废 -->
+		<action name="cancelBookHotelCheckAction" class="financialAction"
+			method="cancelBookHotelCheck">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package>
+</struts>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="financial">
+	<class name="financial.FYRemitClaim" table="fy_remit_claim">
+	
+		<id name="claim_id" type="java.lang.Integer">
+			<column name="claim_id" />
+		</id>
+		
+		<property name="remit_id" type="java.lang.Integer">
+			<column name="remit_id" />
+		</property>
+		
+		<property name="payer" type="java.lang.String">
+			<column name="payer" />
+		</property>
+		
+		<property name="claim_amount" type="java.math.BigDecimal">
+			<column name="claim_amount" />
+		</property>
+		
+		<property name="agency" type="java.lang.String">
+			<column name="agency" />
+		</property>
+		
+		<property name="claim_code" type="java.lang.String">
+			<column name="claim_code" />
+		</property>
+		<property name="claim_emp" type="java.lang.String">
+			<column name="claim_emp" />
+		</property>
+		<property name="claim_time" type="java.util.Date">
+			<column name="claim_time" />
+		</property>
+		<property name="claim_status" type="java.lang.String">
+			<column name="claim_status" />
+		</property>
+		
+		<property name="remark" type="java.lang.String">
+			<column name="remark" />
+		</property>
+		<property name="ids" type="java.lang.String">
+			<column name="ids" />
+		</property>
+
+
+	</class>
+</hibernate-mapping>

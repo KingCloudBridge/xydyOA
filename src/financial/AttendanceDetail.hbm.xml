@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="financial">
+	<class name="financial.AttendanceDetail" table="attendance_detail">
+		<id name="id" type="java.lang.Integer">
+			<column name="id" />
+			<generator class="native" />
+		</id>
+		<property name="emp_code" type="java.lang.String">
+			<column name="emp_code" />
+		</property>
+		<property name="month" type="java.lang.Integer">
+			<column name="month" />
+		</property>
+
+		<property name="late_date" type="java.lang.String">
+			<column name="late_date" />
+		</property>
+
+		<property name="late_cnt" type="java.lang.Double">
+			<column name="late_cnt" />
+		</property>
+
+		<property name="late_memo" type="java.lang.String">
+			<column name="late_memo" />
+		</property>
+
+		<property name="over_work_date" type="java.lang.String">
+			<column name="over_work_date" />
+		</property>
+
+		<property name="over_work_cnt" type="java.lang.Double">
+			<column name="over_work_cnt" />
+		</property>
+
+		<property name="over_work_memo" type="java.lang.String">
+			<column name="over_work_memo" />
+		</property>
+
+		<property name="night_date" type="java.lang.String">
+			<column name="night_date" />
+		</property>
+
+		<property name="night_cnt" type="java.lang.Double">
+			<column name="night_cnt" />
+		</property>
+
+		<property name="night_memo" type="java.lang.String">
+			<column name="night_memo" />
+		</property>
+
+		<property name="other_date" type="java.lang.String">
+			<column name="other_date" />
+		</property>
+
+		<property name="other_cnt" type="java.lang.Double">
+			<column name="other_cnt" />
+		</property>
+
+		<property name="other_memo" type="java.lang.String">
+			<column name="other_memo" />
+		</property>
+
+		<property name="casual_date" type="java.lang.String">
+			<column name="casual_date" />
+		</property>
+
+		<property name="casual_cnt" type="java.lang.Double">
+			<column name="casual_cnt" />
+		</property>
+		<property name="casual_memo" type="java.lang.String">
+			<column name="casual_memo" />
+		</property>
+		<property name="memo" type="java.lang.String">
+			<column name="memo" />
+		</property>
+	</class>
+</hibernate-mapping>

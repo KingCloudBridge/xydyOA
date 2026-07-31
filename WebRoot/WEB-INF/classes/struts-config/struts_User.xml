@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.1//EN" "http://struts.apache.org/dtds/struts-2.1.dtd">
+<struts>
+
+	<!-- 用户管理 -->
+	<package name="usermgr" extends="struts-default" namespace="/user/user">
+		<action name="getPage" class="userAction" method="getPage">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="save" class="userAction" method="save">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="update" class="userAction" method="update">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delete" class="userAction" method="delete">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="checkUsername" class="userAction" method="checkUsername">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getRoleId" class="userAction" method="getRoleId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="byRoleId" class="userAction" method="byRoleId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="modifyPwd" class="userAction" method="modifyPwd">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package> 
+	
+	<!-- 角色管理 -->
+	<package name="rolemgr" extends="struts-default" namespace="/user/role">
+		<action name="list" class="roleAction" method="list">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getModule" class="roleAction" method="getModule">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="getModuleId" class="roleAction" method="getModuleId">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="save" class="roleAction" method="save">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="update" class="roleAction" method="update">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="delete" class="roleAction" method="delete">
+			<result name="success">/result.jsp</result>
+		</action>
+		<action name="editRoleModule" class="roleAction" method="editRoleModule">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package> 
+	
+	<!-- 模块管理 -->
+	<package name="modulemgr" extends="struts-default" namespace="/user/module">
+		<action name="list" class="moduleAction" method="list">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 上传图标 -->
+		<action name="uploadIcon" class="moduleAction" method="uploadIcon">
+			<result name="success">/result.jsp</result>
+		</action>
+		<!-- 保存模块 -->
+		<action name="save" class="moduleAction" method="save">
+			<result name="success">/result.jsp</result>
+		</action>
+	</package> 
+
+</struts>    

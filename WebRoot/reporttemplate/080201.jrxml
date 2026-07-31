@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="080201" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1ac77ebe-dd7d-4e3a-8dd0-7a2e8198d1c9">
+	<property name="ireport.zoom" value="2.593742460100017"/>
+	<property name="ireport.x" value="1327"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="asm_id" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[exec [yh_CassetteAssembleReport] $P{asm_id}]]>
+	</queryString>
+	<field name="asm_date" class="java.sql.Timestamp"/>
+	<field name="asm_desc" class="java.lang.String"/>
+	<field name="asm_emp" class="java.lang.String"/>
+	<field name="asm_id" class="java.lang.String"/>
+	<field name="asm_no" class="java.lang.String"/>
+	<field name="asm_type" class="java.lang.String"/>
+	<field name="confirm_date" class="java.sql.Timestamp"/>
+	<field name="confirm_emp" class="java.lang.String"/>
+	<field name="confirm_flag" class="java.lang.String"/>
+	<field name="hosp_name" class="java.lang.String"/>
+	<field name="order_no" class="java.lang.String"/>
+	<field name="order_date" class="java.sql.Timestamp"/>
+	<field name="order_type" class="java.lang.String"/>
+	<field name="item_id" class="java.lang.Integer"/>
+	<field name="cas_id" class="java.lang.String"/>
+	<field name="cas_qty" class="java.lang.Integer"/>
+	<field name="drug_code" class="java.lang.String"/>
+	<field name="drug_goodsname" class="java.lang.String"/>
+	<field name="drug_name" class="java.lang.String"/>
+	<field name="drug_spec" class="java.lang.String"/>
+	<field name="manuf_name" class="java.lang.String"/>
+	<field name="cup" class="java.lang.String"/>
+	<field name="vane" class="java.lang.String"/>
+	<field name="slidingholder" class="java.lang.String"/>
+	<field name="tip" class="java.lang.String"/>
+	<field name="partrtion_plate" class="java.lang.String"/>
+	<field name="pphight" class="java.math.BigDecimal"/>
+	<field name="rpm" class="java.lang.String"/>
+	<field name="asm_remark" class="java.lang.String"/>
+	<field name="fee_type" class="java.lang.String"/>
+	<field name="gue_flag" class="java.lang.String"/>
+	<field name="biaohao" class="java.lang.String"/>
+	<field name="ss_cas_qty" class="java.lang.Integer"/>
+	<field name="s_cas_qty" class="java.lang.Integer"/>
+	<field name="all_cas_qty" class="java.lang.Integer"/>
+	<variable name="cas_id_1" class="java.lang.Integer" resetType="Column" calculation="Count">
+		<variableExpression><![CDATA[$F{cas_id}]]></variableExpression>
+	</variable>
+	<variable name="cup_1" class="java.lang.Integer" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_2" class="java.lang.Integer" resetType="Group" resetGroup="cup" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_3" class="java.lang.Integer" resetType="Column" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_4" class="java.lang.Integer" resetType="Group" resetGroup="cup" calculation="Count">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_5" class="java.lang.Integer" resetType="Group" resetGroup="cup" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_6" class="java.lang.Integer" resetType="Group" resetGroup="cup" calculation="DistinctCount">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_7" class="java.lang.Integer" resetType="Group" resetGroup="cup" calculation="Count">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cup_8" class="java.lang.Integer" resetType="Column" calculation="Count">
+		<variableExpression><![CDATA[$F{cup}]]></variableExpression>
+	</variable>
+	<variable name="cas_id_2" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{cas_id}]]></variableExpression>
+	</variable>
+	<group name="cup">
+		<groupExpression><![CDATA[$F{cup}]]></groupExpression>
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="67" splitType="Stretch">
+			<staticText>
+				<reportElement x="250" y="0" width="255" height="20" uuid="6e8ed691-6fba-4253-9044-7def1e2163a5"/>
+				<textElement textAlignment="Center">
+					<font size="14" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药盒装配需求表]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="521" y="3" width="90" height="16" uuid="347d86d8-415c-4793-9a2c-e71c360e9ea9"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[关联药盒订单编号：]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="617" y="4" width="100" height="15" uuid="626356d8-fa90-4e18-a38c-a429d17befa1"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{order_no}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="521" y="19" width="83" height="16" uuid="61565fb9-17be-4f12-b2fa-de4e85cf4fb5"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[单据编号：]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="617" y="19" width="100" height="16" uuid="26c4381d-f03f-427e-9de8-b28abcd04ffc"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asm_no}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="32" y="20" width="90" height="16" uuid="c4d8eba9-7201-4ddf-8d0b-800549cad6ef"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[客户医院：]]></text>
+			</staticText>
+			<textField pattern="yyyy-MM-dd" isBlankWhenNull="true">
+				<reportElement x="128" y="36" width="100" height="16" uuid="86ddc4ea-3cea-4d5e-af0e-0419c2c986d7"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{order_date}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="32" y="36" width="83" height="16" uuid="253a766c-a422-4525-93e7-6182875cf749"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[订单日期：]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="32" y="4" width="90" height="16" uuid="32d2e62f-bd43-4575-abc2-14a03669c616"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<text><![CDATA[首批或增订：]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="128" y="4" width="100" height="15" uuid="5767e747-dc13-470a-aba1-8421296069e0"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{order_type}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="128" y="20" width="376" height="16" uuid="45a388b7-9f48-48bf-ad78-f1798572e33e"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hosp_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="128" y="52" width="100" height="15" uuid="62f84504-44b3-4ba1-b3b3-a8baacfd062a"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{all_cas_qty}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="32" y="51" width="57" height="16" uuid="3d5c1133-0fb7-41f6-8ffc-7bf41dcac95b"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药盒总计：]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="230" y="51" width="30" height="16" uuid="8a2b6bd6-3ff3-43ae-adce-cddbb73e2e47"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[SS:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="361" y="51" width="22" height="16" uuid="68d49c49-1b68-4986-acec-6cd8eb621658"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[S:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="261" y="51" width="100" height="16" uuid="084f3a68-849b-4ae1-a1a5-77c77f0c200e"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ss_cas_qty}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="383" y="51" width="100" height="16" uuid="092ba4fe-48b9-44af-ac21-bf967cafcf49"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{s_cas_qty}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="521" y="35" width="52" height="16" uuid="a7a3b811-145d-4041-8af0-44203ebe1111"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[制单人：]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="617" y="36" width="100" height="15" uuid="b930dbcb-2fc1-48f5-8f29-ac08d8335215"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asm_emp}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="521" y="52" width="52" height="15" uuid="41f3a890-8437-408d-a769-814c1bfc8acb"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[制单日期：]]></text>
+			</staticText>
+			<textField pattern="yyyy-MM-dd" isBlankWhenNull="true">
+				<reportElement x="617" y="52" width="100" height="15" uuid="58080721-fc11-4edd-852b-b7e2037026d7"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asm_date}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="592" y="0" width="211" height="15" uuid="62aad5d2-5956-4184-81c7-ce9ad1d1f4e1"/>
+				<textElement textAlignment="Right">
+					<font size="7" pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{biaohao}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<line>
+				<reportElement x="546" y="1" width="1" height="21" uuid="0d1b343a-1659-4b73-905a-f256f69cfa19"/>
+			</line>
+			<line>
+				<reportElement x="491" y="1" width="1" height="21" uuid="75be82ef-40d2-4849-b6e4-751e08a44840"/>
+			</line>
+			<line>
+				<reportElement x="515" y="1" width="1" height="21" uuid="c1528cb3-ccd4-4455-80dc-685741180709"/>
+			</line>
+			<line>
+				<reportElement x="398" y="1" width="1" height="21" uuid="7eab439b-ca1f-47ed-82a5-40feebca83e7"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="801" height="1" uuid="7eb0ca0b-8dff-40a5-8e0e-4d5530b856e0"/>
+			</line>
+			<line>
+				<reportElement x="0" y="1" width="1" height="21" uuid="e23af79e-22d9-422e-a3e7-b530ecd02a89"/>
+			</line>
+			<staticText>
+				<reportElement x="441" y="1" width="50" height="20" uuid="b1f09b62-69d5-4e85-a1d2-4821acaca39f"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[羽根]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="399" y="1" width="35" height="20" uuid="9291bd78-dd2a-4295-a763-0f1ae5165904"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[高低杯]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="1" width="20" height="20" uuid="d25c450c-ba76-43f2-a3ae-7d26f3c7cbc7"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[行号]]></text>
+			</staticText>
+			<line>
+				<reportElement x="259" y="0" width="1" height="21" uuid="9c1f2880-821c-4772-8449-a6d7cdba9190"/>
+			</line>
+			<staticText>
+				<reportElement x="491" y="2" width="24" height="20" uuid="3287957f-056c-4f15-8826-6ac244e7e421"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[杯号]]></text>
+			</staticText>
+			<line>
+				<reportElement x="440" y="1" width="1" height="21" uuid="c1ab761c-9224-4579-a54a-498e2695f1c5"/>
+			</line>
+			<line>
+				<reportElement x="593" y="1" width="1" height="21" uuid="0080962e-5881-460d-a9ec-9e76bab00e51"/>
+			</line>
+			<staticText>
+				<reportElement x="176" y="2" width="83" height="20" uuid="2484ce7e-0541-4a88-9570-1e682b4adb11"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[药品通用名]]></text>
+			</staticText>
+			<line>
+				<reportElement x="703" y="1" width="1" height="21" uuid="6f290752-62f1-440b-88bb-cfa066f658ce"/>
+			</line>
+			<staticText>
+				<reportElement x="596" y="1" width="51" height="20" uuid="5391a6da-5188-42ef-9d0a-85e14e9485e7"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[挡片高度]]></text>
+			</staticText>
+			<line>
+				<reportElement x="290" y="0" width="1" height="21" uuid="2160ca00-6779-4b68-aba3-dbcf14477ba2"/>
+			</line>
+			<line>
+				<reportElement x="22" y="1" width="1" height="21" uuid="e0c7041c-fb27-47ee-8a33-5558728c9acd"/>
+			</line>
+			<staticText>
+				<reportElement x="517" y="1" width="17" height="20" uuid="d1bfbd76-6cd4-4a74-ae55-451ddc5af847"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[下出口]]></text>
+			</staticText>
+			<line>
+				<reportElement x="174" y="1" width="1" height="21" uuid="55b768b1-eee6-4b87-bcb1-978d6848602c"/>
+			</line>
+			<staticText>
+				<reportElement x="261" y="1" width="27" height="20" uuid="d4799b20-cbd7-4771-99e1-deada6ef0f55"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[规格]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="1" width="77" height="20" uuid="02b2a65f-d3ec-4ef9-9a8b-6ea84222a7fb"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[CAS ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="548" y="1" width="44" height="20" uuid="0f86074a-841f-4d0f-83a0-e241353e6669"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[挡片]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="101" y="1" width="73" height="20" uuid="b381ce87-e41c-42a2-a4a7-74bcbb8425a4"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[商用名]]></text>
+			</staticText>
+			<line>
+				<reportElement x="100" y="1" width="1" height="21" uuid="9f9b1bd1-5eb7-4b75-bde2-8a7e1e86fcbb"/>
+			</line>
+			<staticText>
+				<reportElement x="291" y="1" width="107" height="20" uuid="1b4b3a97-85d0-4cb9-9867-29c659e1de35"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[厂家]]></text>
+			</staticText>
+			<line>
+				<reportElement x="648" y="1" width="1" height="21" uuid="bd40ab81-3bb6-4cbc-ae4e-5c868df86bd2"/>
+			</line>
+			<staticText>
+				<reportElement x="648" y="2" width="54" height="19" uuid="4a764612-6ccf-4948-a67e-50752c792fdb"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[十转电机]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="704" y="1" width="96" height="20" uuid="3980c8fb-9bc4-41e2-8d4a-69b24fd16f26"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[备注]]></text>
+			</staticText>
+			<line>
+				<reportElement x="800" y="1" width="1" height="21" uuid="19d3989b-e4fe-4a22-9cbd-7d66a4b57624"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<line>
+				<reportElement x="290" y="0" width="1" height="21" uuid="44465904-3ad4-48e7-b713-d6a609786828"/>
+			</line>
+			<line>
+				<reportElement x="515" y="0" width="1" height="21" uuid="0797fe1e-bf1e-443a-89bb-c6e981b597df"/>
+			</line>
+			<line>
+				<reportElement x="648" y="0" width="1" height="21" uuid="90e8e5e9-b196-4edf-9622-be2f480f3b5c"/>
+			</line>
+			<line>
+				<reportElement x="491" y="0" width="1" height="21" uuid="9ba77136-c239-43f3-8a53-493004bcacef"/>
+			</line>
+			<line>
+				<reportElement x="440" y="0" width="1" height="21" uuid="ad3e2803-428d-4381-afc0-3f8275f6ea2b"/>
+			</line>
+			<line>
+				<reportElement x="546" y="0" width="1" height="21" uuid="09e428d5-cdd6-4b8e-8ab7-b6fe313f3a51"/>
+			</line>
+			<line>
+				<reportElement x="703" y="0" width="1" height="21" uuid="028595f3-6897-403f-878e-3c693e98a2f9"/>
+			</line>
+			<line>
+				<reportElement x="398" y="0" width="1" height="21" uuid="13f288ff-dea0-4894-8030-c7a471a027a4"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="21" uuid="ed356129-9daf-43d6-a819-f1d829266a48"/>
+			</line>
+			<line>
+				<reportElement x="800" y="1" width="1" height="21" uuid="6b6b796b-366f-473c-8996-19dd08129c73"/>
+			</line>
+			<line>
+				<reportElement x="174" y="0" width="1" height="21" uuid="906a53e2-09ba-4dae-94fa-73b4e7dd29e9"/>
+			</line>
+			<line>
+				<reportElement x="0" y="21" width="801" height="1" uuid="b54612ac-47b8-4ea8-82e5-b9222a726086"/>
+			</line>
+			<line>
+				<reportElement x="593" y="0" width="1" height="21" uuid="737e19dd-3837-4c1f-aeba-ee59a57c1c43"/>
+			</line>
+			<line>
+				<reportElement x="100" y="0" width="1" height="21" uuid="539e445e-b82c-457d-80f6-f6e8d7dba8a9"/>
+			</line>
+			<line>
+				<reportElement x="22" y="0" width="1" height="21" uuid="40873c16-b161-4faf-9716-bf7f74e08708"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1" y="2" width="20" height="20" uuid="90cbe57e-f50d-427f-b03d-2e0ceb63bb98"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{item_id}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="23" y="2" width="77" height="20" uuid="72b61955-e257-46d1-a7ac-2bc175666122"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cas_id}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="102" y="2" width="72" height="20" uuid="6370295c-de4f-4c0a-a1b4-e55268fd0ed9"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_goodsname}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="176" y="2" width="83" height="20" uuid="233742af-368d-40fd-92c7-4855574b1261"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_name}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="260" y="2" width="30" height="20" uuid="32265cf9-79a8-402f-b49d-7a56766a9bd5"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{drug_spec}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="442" y="2" width="49" height="20" uuid="4009f439-b578-4374-9aec-01f27b8d3bb9"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vane}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="399" y="2" width="36" height="20" uuid="31b4ba61-0b6c-48bb-866d-a405e5a64fc1"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cup}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="704" y="2" width="96" height="20" uuid="26241b59-d1bb-41e3-8821-d54c3636984d"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{asm_remark}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="1" y="-1" width="800" height="1" uuid="68760d4a-5ec1-47d0-b95c-d7f3b28c8be3"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="595" y="2" width="53" height="20" uuid="cbbbab76-07e7-4fb0-8bae-9fc6d117ae3d"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pphight}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="291" y="2" width="106" height="20" uuid="6b0d6f62-82be-4eb0-ab90-a561f751d4c9"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{manuf_name}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="491" y="2" width="23" height="20" uuid="8a805d6d-d96d-4bfe-9f99-707b6d92d15c"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{slidingholder}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="516" y="2" width="30" height="20" uuid="85fbca44-838c-40b2-a822-6d90b0ce8c03"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tip}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="547" y="2" width="46" height="20" uuid="82b45f03-c073-42c6-b744-cae315df575c"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partrtion_plate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="649" y="2" width="53" height="20" uuid="d3f48212-eae9-45b6-bb4b-bce9172ef84d"/>
+				<textElement textAlignment="Center">
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rpm}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="259" y="0" width="1" height="21" uuid="b04f8006-b349-407e-824f-feac53c79646"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="65" splitType="Stretch">
+			<staticText>
+				<reportElement x="638" y="50" width="52" height="15" uuid="59fa1696-2d0e-40ea-810d-8382b090adcf"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[审核日期：]]></text>
+			</staticText>
+			<textField pattern="yyyy-MM-dd" isBlankWhenNull="true">
+				<reportElement x="690" y="50" width="100" height="15" uuid="93e25ca6-e586-46ed-a0a4-d6bb746549a1"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{confirm_date}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="690" y="34" width="100" height="16" uuid="d9eb2664-3b9c-49e0-9756-dccb43a68b6a"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{confirm_emp}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="638" y="34" width="52" height="16" uuid="fede61ec-57de-4d9b-8cac-c0906b42d71c"/>
+				<textElement>
+					<font pdfFontName="STSong-Light" pdfEncoding="UniGB-UCS2-H" isPdfEmbedded="true"/>
+				</textElement>
+				<text><![CDATA[审核人：]]></text>
+			</staticText>
+		</band>
+	</columnFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

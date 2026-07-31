@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="product">
+    <class name="CPPurchaseApplyDetail" table="cp_purchase_apply_detail">
+        <id name="detail_id" column="detail_id" type="java.lang.Integer">
+            <generator class="identity"/>
+        </id>
+        <property name="apply_id" column="apply_id" not-null="true"/>
+        <property name="part_id" column="part_id"/>
+        <property name="part_name" column="part_name" not-null="true"/>
+        <property name="part_spec" column="part_spec"/>
+        <property name="part_model" column="part_model"/>
+        <property name="unit" column="unit" not-null="true"/>
+        <property name="qty" column="qty" type="java.math.BigDecimal" not-null="true"/>
+        <property name="unit_price" column="unit_price" type="java.math.BigDecimal"/>
+        <property name="total_price" column="total_price" type="java.math.BigDecimal"/>
+        <property name="supplier_id" column="supplier_id"/>
+        <property name="supplier_name" column="supplier_name"/>
+        <property name="supplier_contact" column="supplier_contact"/>
+        <property name="purchase_link" column="purchase_link"/>
+        <property name="remark" column="remark"/>
+        <property name="create_time" column="create_time"/>
+        <property name="update_time" column="update_time"/>
+    </class>
+</hibernate-mapping>
